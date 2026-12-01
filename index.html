@@ -37,18 +37,23 @@
         
         section { padding: 30px 20px; max-width: 800px; margin: 0 auto; }
         
-        /* ПРИВЕТСТВЕННЫЙ ЭКРАН (Дашборд) */
+        /* ПРИВЕТСТВЕННЫЙ ЭКРАН (Теперь как Hero-секция) */
         #welcome-screen { 
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
-            background: var(--bg); z-index: 99990; 
+            background-color: var(--bg); /* Запасной цвет */
+            background-size: cover;
+            background-position: center;
+            z-index: 99990; 
             display: flex; flex-direction: column; justify-content: center; align-items: center; 
             transition: opacity 0.8s ease; 
         }
+        
         .pulse-btn { 
             padding: 16px 40px; font-size: 1.2rem; color: white; 
             background: var(--accent); border: none; border-radius: 30px; 
             cursor: pointer; animation: pulse 2s infinite; font-family: var(--font-p); font-weight: 500;
             box-shadow: 0 4px 15px rgba(139, 58, 58, 0.4);
+            margin-top: 40px;
         }
         @keyframes pulse { 
             0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(139, 58, 58, 0.7); } 
@@ -56,7 +61,7 @@
             100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(139, 58, 58, 0); } 
         }
 
-        /* ОБЛОЖКА */
+        /* ОБЛОЖКА (Сайт) */
         .hero { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(rgba(252, 249, 245, 0.6), rgba(252, 249, 245, 0.6)), url('') center/cover; transition: background 0.5s; }
         .hero h1 { font-size: 4.5rem; margin: 10px 0; }
         .hero .date { font-size: 1.5rem; margin-top: 20px; letter-spacing: 3px; }
@@ -83,11 +88,11 @@
         .venue-img { width: 100%; max-width: 500px; border-radius: 20px; margin: 20px 0; }
         .venue-name { font-size: 1.8rem; text-transform: uppercase; margin-bottom: 5px; }
         
-        /* ПОЛЕЗНО ЗНАТЬ (Обновлено) */
+        /* ПОЛЕЗНО ЗНАТЬ */
         .info-box { text-align: center; background: transparent; padding: 20px; border-radius: 15px; border: 4px double var(--accent); margin: 30px auto; max-width: 600px; }
         .info-box h4 { font-family: var(--font-t); font-size: 1.6rem; color: var(--accent); margin-top: 0; margin-bottom: 10px; }
 
-        /* СЛАЙДЕР (Увеличен) */
+        /* СЛАЙДЕР */
         .slider-wrapper { position: relative; max-width: 800px; margin: 20px auto; overflow: hidden; border-radius: 15px; background: #fdfaf5; }
         .slider-track { display: flex; transition: transform 0.3s ease-in-out; }
         .slider-track img { width: 100%; height: 450px; object-fit: contain; flex-shrink: 0; }
@@ -143,7 +148,7 @@
         .contact-card h4 { margin: 0 0 5px 0; font-size: 1.2rem; font-family: var(--font-t); }
         .contact-card a { color: var(--accent); text-decoration: none; font-weight: bold; font-size: 1.1rem; }
 
-        /* --- АДМИНКА (остается без изменений) --- */
+        /* --- АДМИНКА --- */
         #secret-trigger { position: fixed; bottom: 0; left: 0; width: 50px; height: 50px; z-index: 99999; opacity: 0.1; cursor: default; }
         #admin-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 100000; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
         .admin-panel { background: #f0f2f5; width: 95%; max-width: 1100px; height: 90%; border-radius: 15px; display: flex; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.2); font-family: sans-serif; text-align: left; }
@@ -176,7 +181,7 @@
             .form-main-wrapper, .bordered-group { padding: 15px; }
             .calendar { gap: 5px; padding: 10px; }
             .calendar div { padding: 5px; font-size: 0.7rem; }
-            .slider-track img { height: 250px; } /* Меньше на мобилках */
+            .slider-track img { height: 250px; }
             .admin-panel { flex-direction: column; height: 95%; width: 95%; }
             .sidebar { width: 100%; display: flex; overflow-x: auto; padding: 10px; border-right: none; border-bottom: 1px solid #ddd; }
             .menu-item { white-space: nowrap; padding: 10px; margin-bottom: 0; margin-right: 5px; }
@@ -186,10 +191,13 @@
 </head>
 <body>
 
-    <!-- ПРИВЕТСТВЕННЫЙ ЭКРАН -->
+    <!-- ПРИВЕТСТВЕННЫЙ ЭКРАН (Как Hero-секция) -->
     <div id="welcome-screen">
-        <h1 style="font-size: 3.5rem; margin-bottom: 5px;">Андрей <span class="amp">&</span> Диана</h1>
-        <p style="letter-spacing: 3px; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 40px; color: #777;">Приглашение на свадьбу</p>
+        <p style="letter-spacing: 3px; text-transform: uppercase; font-size: 0.9rem;">Приглашение на свадьбу</p>
+        <h1 style="font-size: 4.5rem; margin: 10px 0;">
+            <span id="welcome-groom">...</span> <span class="amp">&</span> <span id="welcome-bride">...</span>
+        </h1>
+        <div class="date" id="welcome-date" style="font-size: 1.5rem; margin-top: 20px; letter-spacing: 3px;">...</div>
         <button class="pulse-btn" onclick="openInvite()">Открыть приглашение</button>
     </div>
 
@@ -197,7 +205,7 @@
 
     <div id="site-wrapper">
         
-        <!-- ОБЛОЖКА -->
+        <!-- ОБЛОЖКА (Дублируется для красоты после открытия) -->
         <header class="hero" id="hero-section">
             <h1><span id="groom-name">...</span> <span class="amp">&</span> <span id="bride-name">...</span></h1>
             <p>Приглашение на свадьбу</p>
@@ -308,7 +316,6 @@
                             <div class="plus-one-guest-item" id="plus-guest-0">
                                 <div class="guest-header">
                                     <label style="margin:0;">Имя и Фамилия</label>
-                                    <!-- Кнопку удаления для первого гостя скрываем -->
                                 </div>
                                 <input type="text" class="input-text p1-name" placeholder="Имя спутника" style="margin-bottom:10px;">
                                 
@@ -604,7 +611,6 @@
             welcome.style.opacity = '0';
             setTimeout(() => {
                 welcome.style.display = 'none';
-                // Плавный скролл к разделу "Дорогие гости"
                 document.getElementById('guests-section').scrollIntoView({ behavior: 'smooth' });
             }, 800);
         }
@@ -888,11 +894,22 @@
         }
 
         function applyContentToUI() {
+            // Обновляем главный экран (Hero)
             if(siteData.hero_groom) document.getElementById('groom-name').innerText = siteData.hero_groom;
             if(siteData.hero_bride) document.getElementById('bride-name').innerText = siteData.hero_bride;
             if(siteData.hero_date) document.getElementById('hero-date').innerText = siteData.hero_date;
-            if(siteData.hero_bg) document.getElementById('hero-section').style.background = `linear-gradient(rgba(252, 249, 245, 0.6), rgba(252, 249, 245, 0.6)), url('${siteData.hero_bg}') center/cover`;
+            if(siteData.hero_bg) {
+                document.getElementById('hero-section').style.background = `linear-gradient(rgba(252, 249, 245, 0.6), rgba(252, 249, 245, 0.6)), url('${siteData.hero_bg}') center/cover`;
+            }
             
+            // Обновляем Приветственный экран (Dashboard)
+            if(siteData.hero_groom) document.getElementById('welcome-groom').innerText = siteData.hero_groom;
+            if(siteData.hero_bride) document.getElementById('welcome-bride').innerText = siteData.hero_bride;
+            if(siteData.hero_date) document.getElementById('welcome-date').innerText = siteData.hero_date;
+            if(siteData.hero_bg) {
+                document.getElementById('welcome-screen').style.background = `linear-gradient(rgba(252, 249, 245, 0.6), rgba(252, 249, 245, 0.6)), url('${siteData.hero_bg}') center/cover`;
+            }
+
             if(siteData.side_bg) document.body.style.backgroundImage = `url('${siteData.side_bg}')`;
 
             if(siteData.guests_text) document.getElementById('guests-text').innerText = siteData.guests_text;
@@ -1026,7 +1043,7 @@
                 ageWrap.classList.remove('hidden');
             } else {
                 ageWrap.classList.add('hidden');
-                ageWrap.querySelector('input').value = ''; // очищаем если отменили
+                ageWrap.querySelector('input').value = '';
             }
         }
 
@@ -1130,10 +1147,9 @@
             }
         });
 
-        // --- ИНИЦИАЛИЗАЦИЯ (Оптимизирована для скорости) ---
+        // --- ИНИЦИАЛИЗАЦИЯ ---
         async function initSite() {
             try {
-                // Запускаем оба запроса параллельно, чтобы сэкономить время
                 const [settingsRes, contentRes] = await Promise.all([
                     supabaseClient.from('site_settings').select('*').single(),
                     supabaseClient.from('site_content').select('*')
