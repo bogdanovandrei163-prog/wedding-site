@@ -11,18 +11,18 @@
         :root { --bg: #fcf9f5; --text: #4a3b32; --accent: #8b3a3a; --font-t: 'Cormorant Garamond', serif; --font-p: 'Montserrat', sans-serif; }
         * { box-sizing: border-box; }
         
-        /* ФОН ПО БОКАМ (п.6) */
+        /* ФОН ПО БОКАМ */
         body { 
             margin: 0; padding: 0; 
             background-color: #e8e0d5;
             background-size: cover; 
             background-position: center; 
-            background-attachment: fixed; /* Фиксируем фон при скролле */
+            background-attachment: fixed; 
             color: var(--text); font-family: var(--font-p); text-align: center; line-height: 1.6; 
             -webkit-font-smoothing: antialiased; 
         }
 
-        /* ОСНОВНОЙ КОНТЕЙНЕР (создает эффект центральной страницы) */
+        /* ОСНОВНОЙ КОНТЕЙНЕР */
         #site-wrapper {
             max-width: 1000px;
             margin: 0 auto;
@@ -37,55 +37,68 @@
         
         section { padding: 30px 20px; max-width: 800px; margin: 0 auto; }
         
+        /* ПРИВЕТСТВЕННЫЙ ЭКРАН (Дашборд) */
+        #welcome-screen { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: var(--bg); z-index: 99990; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            transition: opacity 0.8s ease; 
+        }
+        .pulse-btn { 
+            padding: 16px 40px; font-size: 1.2rem; color: white; 
+            background: var(--accent); border: none; border-radius: 30px; 
+            cursor: pointer; animation: pulse 2s infinite; font-family: var(--font-p); font-weight: 500;
+            box-shadow: 0 4px 15px rgba(139, 58, 58, 0.4);
+        }
+        @keyframes pulse { 
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(139, 58, 58, 0.7); } 
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(139, 58, 58, 0); } 
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(139, 58, 58, 0); } 
+        }
+
         /* ОБЛОЖКА */
         .hero { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(rgba(252, 249, 245, 0.6), rgba(252, 249, 245, 0.6)), url('') center/cover; transition: background 0.5s; }
         .hero h1 { font-size: 4.5rem; margin: 10px 0; }
         .hero .date { font-size: 1.5rem; margin-top: 20px; letter-spacing: 3px; }
 
-        /* РАЗДЕЛИТЕЛИ (п.5 - ширина как у анкеты) */
+        /* РАЗДЕЛИТЕЛИ */
         .divider { display: flex; align-items: center; justify-content: center; max-width: 800px; margin: 20px auto; color: var(--accent); font-family: var(--font-t); font-size: 1.5rem; font-style: italic; }
         .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid #d1c8c0; margin: 0 15px; }
 
-        /* КАЛЕНДАРЬ (п.4 - двойная рамка) */
+        /* КАЛЕНДАРЬ */
         .calendar-wrapper { display: flex; justify-content: center; margin-top: 20px; }
-        .calendar { 
-            display: inline-grid; 
-            grid-template-columns: repeat(7, 1fr); 
-            gap: 10px; 
-            padding: 20px;
-            border: 4px double var(--accent); /* Двойная рамка */
-            border-radius: 15px;
-            background: white;
-        }
+        .calendar { display: inline-grid; grid-template-columns: repeat(7, 1fr); gap: 10px; padding: 20px; border: 4px double var(--accent); border-radius: 15px; background: white; }
         .calendar div { padding: 10px; font-size: 0.9rem; }
         .calendar .header { font-weight: 500; color: var(--accent); }
         .calendar .highlight { position: relative; font-weight: bold; }
         .calendar .highlight::after { content: '❤️'; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); font-size: 12px; }
 
-        /* ПРОГРАММА (п.3 - перенос строк) */
+        /* ПРОГРАММА */
         .program-item { margin-bottom: 30px; }
         .program-item h3 { font-size: 1.5rem; color: var(--accent); margin-bottom: 5px; }
         .program-item h4 { margin: 0 0 5px 0; font-size: 1.1rem; }
-        .program-item p { white-space: pre-wrap; } /* Сохраняет переносы строк из админки */
+        .program-item p { white-space: pre-wrap; }
 
         /* МЕСТО ПРОВЕДЕНИЯ */
         .venue-img { width: 100%; max-width: 500px; border-radius: 20px; margin: 20px 0; }
         .venue-name { font-size: 1.8rem; text-transform: uppercase; margin-bottom: 5px; }
+        
+        /* ПОЛЕЗНО ЗНАТЬ (Обновлено) */
+        .info-box { text-align: center; background: transparent; padding: 20px; border-radius: 15px; border: 4px double var(--accent); margin: 30px auto; max-width: 600px; }
+        .info-box h4 { font-family: var(--font-t); font-size: 1.6rem; color: var(--accent); margin-top: 0; margin-bottom: 10px; }
 
-        /* СЛАЙДЕР */
-        .slider-wrapper { position: relative; max-width: 600px; margin: 20px auto; overflow: hidden; border-radius: 15px; background: #fdfaf5; }
+        /* СЛАЙДЕР (Увеличен) */
+        .slider-wrapper { position: relative; max-width: 800px; margin: 20px auto; overflow: hidden; border-radius: 15px; background: #fdfaf5; }
         .slider-track { display: flex; transition: transform 0.3s ease-in-out; }
-        .slider-track img { width: 100%; height: 350px; object-fit: contain; flex-shrink: 0; }
+        .slider-track img { width: 100%; height: 450px; object-fit: contain; flex-shrink: 0; }
         .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.8); border: none; font-size: 24px; padding: 10px 15px; cursor: pointer; border-radius: 50%; color: var(--accent); z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
         .slider-prev { left: 10px; }
         .slider-next { right: 10px; }
 
         /* --- АНКЕТА ГОСТЯ --- */
         .form-container { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: left; }
-        
         .form-main-wrapper { border: 1px solid #e0dcd5; padding: 20px; border-radius: 15px; margin-bottom: 20px; }
         .bordered-group { border: 1px solid #e0dcd5; padding: 20px; border-radius: 15px; margin-bottom: 20px; }
-        
         .form-group { margin-bottom: 20px; }
         .form-group:last-child { margin-bottom: 0; }
         .form-group > label { display: block; margin-bottom: 10px; font-weight: 500; font-size: 1rem; color: #333; }
@@ -109,11 +122,13 @@
 
         /* Плюс один гость */
         .plus-one-block { border: 1px solid #e0dcd5; padding: 20px; border-radius: 10px; margin-top: 15px; background: transparent; }
-        .add-guest-btn { background: none; border: 1px dashed var(--accent); color: var(--accent); padding: 10px; width: 100%; border-radius: 8px; cursor: pointer; margin-top: 10px; font-family: var(--font-p); transition: 0.3s; }
-        .add-guest-btn:hover { background: #fdfaf5; }
+        .guest-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .remove-guest-btn { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 0.85rem; text-decoration: underline; padding: 0; }
+        .child-toggle-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; margin-top: 15px; background: #fdfaf5; padding: 10px; border-radius: 8px;}
         
+        .add-guest-btn { background: none; border: 1px dashed var(--accent); color: var(--accent); padding: 10px; width: 100%; border-radius: 8px; cursor: pointer; margin-top: 15px; font-family: var(--font-p); transition: 0.3s; }
+        .add-guest-btn:hover { background: #fdfaf5; }
         .btn { display: block; width: 100%; background: var(--accent); color: white; padding: 16px; border-radius: 8px; margin-top: 10px; border: none; cursor: pointer; font-family: var(--font-p); font-size: 1rem; font-weight: 500; transition: 0.3s; }
-        .btn:hover { background: #6b2a2a; }
         
         /* ТАЙМЕР */
         .timer-section { position: relative; background-size: cover; background-position: center; padding: 80px 20px; border-radius: 20px; color: white; text-align: center; margin-top: 20px; }
@@ -128,16 +143,15 @@
         .contact-card h4 { margin: 0 0 5px 0; font-size: 1.2rem; font-family: var(--font-t); }
         .contact-card a { color: var(--accent); text-decoration: none; font-weight: bold; font-size: 1.1rem; }
 
-        /* --- АДМИНКА --- */
-        #secret-trigger { position: fixed; bottom: 0; left: 0; width: 50px; height: 50px; z-index: 9999; opacity: 0.1; cursor: default; }
-        #admin-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 10000; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        /* --- АДМИНКА (остается без изменений) --- */
+        #secret-trigger { position: fixed; bottom: 0; left: 0; width: 50px; height: 50px; z-index: 99999; opacity: 0.1; cursor: default; }
+        #admin-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 100000; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
         .admin-panel { background: #f0f2f5; width: 95%; max-width: 1100px; height: 90%; border-radius: 15px; display: flex; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.2); font-family: sans-serif; text-align: left; }
         .sidebar { width: 220px; background: white; padding: 20px; border-right: 1px solid #ddd; overflow-y: auto; flex-shrink: 0; }
         .menu-item { padding: 12px 15px; margin-bottom: 5px; border-radius: 8px; cursor: pointer; color: #555; font-weight: 500; display: flex; align-items: center; gap: 10px; }
         .menu-item:hover { background: #f5f5f5; }
         .menu-item.active { background: #7c3aed; color: white; }
         .admin-content { flex-grow: 1; padding: 30px; overflow-y: auto; }
-        
         .admin-card { background: white; padding: 20px; border-radius: 10px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
         .admin-card h3 { margin-top: 0; font-size: 1.1rem; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 15px; color: #333;}
         .admin-input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 10px; box-sizing: border-box; font-family: sans-serif; }
@@ -145,8 +159,6 @@
         .admin-btn:hover { background: #6d28d9; }
         .admin-btn.danger { background: #ef4444; }
         .admin-btn.success { background: #10b981; }
-        .admin-btn.success:hover { background: #059669; }
-        
         .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
         .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
         .switch input { opacity: 0; width: 0; height: 0; }
@@ -154,33 +166,35 @@
         .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
         input:checked + .slider { background-color: #7c3aed; }
         input:checked + .slider:before { transform: translateX(20px); }
-        
         .hidden { display: none !important; }
 
         /* --- АДАПТИВНОСТЬ --- */
         @media (max-width: 768px) {
             .hero h1 { font-size: 3rem; }
-            .hero .date { font-size: 1.2rem; }
             section { padding: 20px 15px; }
             .form-container { padding: 15px; }
             .form-main-wrapper, .bordered-group { padding: 15px; }
             .calendar { gap: 5px; padding: 10px; }
             .calendar div { padding: 5px; font-size: 0.7rem; }
-            
+            .slider-track img { height: 250px; } /* Меньше на мобилках */
             .admin-panel { flex-direction: column; height: 95%; width: 95%; }
             .sidebar { width: 100%; display: flex; overflow-x: auto; padding: 10px; border-right: none; border-bottom: 1px solid #ddd; }
             .menu-item { white-space: nowrap; padding: 10px; margin-bottom: 0; margin-right: 5px; }
             .admin-content { padding: 15px; }
-            
-            .countdown { font-size: 2rem; gap: 10px; }
         }
     </style>
 </head>
 <body>
 
+    <!-- ПРИВЕТСТВЕННЫЙ ЭКРАН -->
+    <div id="welcome-screen">
+        <h1 style="font-size: 3.5rem; margin-bottom: 5px;">Андрей <span class="amp">&</span> Диана</h1>
+        <p style="letter-spacing: 3px; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 40px; color: #777;">Приглашение на свадьбу</p>
+        <button class="pulse-btn" onclick="openInvite()">Открыть приглашение</button>
+    </div>
+
     <div id="secret-trigger"></div>
 
-    <!-- ОБЕРТКА ДЛЯ ЦЕНТРАЛЬНОГО КОНТЕНТА -->
     <div id="site-wrapper">
         
         <!-- ОБЛОЖКА -->
@@ -191,7 +205,7 @@
         </header>
 
         <!-- ДОРОГИЕ ГОСТИ -->
-        <section>
+        <section id="guests-section">
             <h2>Дорогие гости!</h2>
             <p id="guests-text">...</p>
             <p style="margin-top: 20px; font-style: italic;" id="guests-signature">...</p>
@@ -227,9 +241,10 @@
             <img id="venue-photo" src="" class="venue-img" alt="Ресторан">
             <h3 id="venue-name" class="venue-name">...</h3>
             <p id="venue-address" style="font-size: 1.1rem; margin-bottom: 20px;">...</p>
-            <div style="text-align: left; background: white; padding: 20px; border-radius: 15px;">
-                <h4 style="margin-top: 0;">Полезно знать:</h4>
-                <p id="venue-info" style="margin: 0; font-size: 0.9rem; color: #555;"></p>
+            
+            <div class="info-box">
+                <h4>Полезно знать</h4>
+                <p id="venue-info" style="margin: 0; font-size: 0.95rem; color: #555;"></p>
             </div>
         </section>
 
@@ -252,10 +267,9 @@
         <!-- АНКЕТА ГОСТЯ -->
         <section style="background-color: #f4efe8;">
             <h2 style="font-size: 3rem; margin-bottom: 5px;">Анкета гостя</h2>
-            <p style="margin-bottom: 30px; color: #666;">Просим вас ответить на несколько вопросов</p> <!-- п.2 -->
+            <p style="margin-bottom: 30px; color: #666;">Просим вас ответить на несколько вопросов</p>
             
             <form id="rsvp-form" class="form-container">
-                
                 <div class="form-main-wrapper">
                     <div class="form-group">
                         <label>Имя гостя *</label>
@@ -276,14 +290,13 @@
                         <label>Напитки (необязательно)</label>
                         <div class="pill-group" id="drinks-options"></div>
                     </div>
-
                     <div class="form-group" id="block-menu">
                         <label>Меню</label>
                         <div class="pill-group" id="menu-options"></div>
                     </div>
                 </div>
 
-                <!-- Плюс один гость (п.1) -->
+                <!-- Плюс один гость -->
                 <div class="form-group" id="block-plus-one">
                     <div class="toggle-row" style="border:none; padding:0; margin-bottom: 10px;">
                         <label>Со мной будет ещё кто-то</label>
@@ -291,19 +304,29 @@
                     </div>
                     <div id="plus-one-form" class="plus-one-block hidden">
                         <div id="plus-one-guests-container">
-                            <!-- Сюда будут добавляться гости -->
+                            <!-- Первый добавленный гость -->
                             <div class="plus-one-guest-item" id="plus-guest-0">
-                                <div class="form-group">
-                                    <label>Имя и Фамилия</label>
-                                    <input type="text" class="input-text p1-name" placeholder="Имя спутника" style="margin-bottom:10px;">
+                                <div class="guest-header">
+                                    <label style="margin:0;">Имя и Фамилия</label>
+                                    <!-- Кнопку удаления для первого гостя скрываем -->
                                 </div>
-                                <div class="form-group" id="plus-one-drinks-wrap-0">
+                                <input type="text" class="input-text p1-name" placeholder="Имя спутника" style="margin-bottom:10px;">
+                                
+                                <div class="form-group" id="plus-one-drinks-wrap-0" style="margin-bottom:10px;">
                                     <label>Напитки</label>
-                                    <input type="text" class="input-text p1-drinks" placeholder="Напитки" style="margin-bottom:10px;">
+                                    <input type="text" class="input-text p1-drinks" placeholder="Напитки">
                                 </div>
                                 <div class="form-group" id="plus-one-menu-wrap-0" style="margin-bottom:0;">
                                     <label>Меню</label>
                                     <input type="text" class="input-text p1-menu" placeholder="Меню">
+                                </div>
+                                <div class="child-toggle-row">
+                                    <label style="margin:0;">Это ребёнок?</label>
+                                    <label class="switch"><input type="checkbox" onchange="toggleChild(this)"><span class="slider"></span></label>
+                                </div>
+                                <div class="form-group child-age-wrap hidden" style="margin-bottom:0;">
+                                    <label>Сколько лет?</label>
+                                    <input type="text" class="input-text p1-age" placeholder="Возраст ребенка">
                                 </div>
                                 <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
                             </div>
@@ -395,10 +418,9 @@
                 </div>
             </div>
         </section>
+    </div>
 
-    </div> <!-- Конец site-wrapper -->
-
-    <!-- АДМИН-ПАНЕЛЬ (вне враппера) -->
+    <!-- АДМИН-ПАНЕЛЬ -->
     <div id="admin-overlay">
         <div id="admin-login" class="admin-panel" style="max-width: 400px; height: auto; display: flex; flex-direction: column; padding: 40px; align-items: center;">
             <h2 style="margin-top:0;">Вход</h2>
@@ -576,6 +598,17 @@
         let currentSlide = 0;
         let timerInterval = null;
 
+        // --- ПРИВЕТСТВЕННЫЙ ЭКРАН ---
+        function openInvite() {
+            const welcome = document.getElementById('welcome-screen');
+            welcome.style.opacity = '0';
+            setTimeout(() => {
+                welcome.style.display = 'none';
+                // Плавный скролл к разделу "Дорогие гости"
+                document.getElementById('guests-section').scrollIntoView({ behavior: 'smooth' });
+            }, 800);
+        }
+
         // --- АВТОРИЗАЦИЯ ---
         let clickCount = 0;
         document.getElementById('secret-trigger').addEventListener('click', () => {
@@ -732,7 +765,6 @@
             siteData['program_data'] = JSON.stringify(program);
             renderProgramEditor();
         }
-        
         async function saveProgramData() {
             let program = JSON.parse(siteData['program_data'] || '[]');
             program.forEach((p, i) => {
@@ -834,7 +866,6 @@
                 if (mWrap) mWrap.style.display = allSettings.show_menu ? 'block' : 'none';
             });
 
-            // Скрываем обертку, если обе опции выключены
             const groupDrinksMenu = document.getElementById('group-drinks-menu');
             if(groupDrinksMenu) {
                 if(!allSettings.show_drinks && !allSettings.show_menu) {
@@ -862,10 +893,7 @@
             if(siteData.hero_date) document.getElementById('hero-date').innerText = siteData.hero_date;
             if(siteData.hero_bg) document.getElementById('hero-section').style.background = `linear-gradient(rgba(252, 249, 245, 0.6), rgba(252, 249, 245, 0.6)), url('${siteData.hero_bg}') center/cover`;
             
-            // Применяем боковой фон
-            if(siteData.side_bg) {
-                document.body.style.backgroundImage = `url('${siteData.side_bg}')`;
-            }
+            if(siteData.side_bg) document.body.style.backgroundImage = `url('${siteData.side_bg}')`;
 
             if(siteData.guests_text) document.getElementById('guests-text').innerText = siteData.guests_text;
             if(siteData.guests_signature) document.getElementById('guests-signature').innerText = siteData.guests_signature;
@@ -941,38 +969,65 @@
             }
         }
 
-        // Добавление ещё одного гостя (+1)
+        // Управление формой +1 (добавление, удаление, дети)
         function addMoreGuest() {
             const container = document.getElementById('plus-one-guests-container');
-            const index = container.children.length; // Текущее количество
+            const index = container.children.length; 
             
             const div = document.createElement('div');
             div.className = 'plus-one-guest-item';
             div.id = `plus-guest-${index}`;
             
             div.innerHTML = `
-                <div class="form-group">
-                    <label>Имя и Фамилия</label>
-                    <input type="text" class="input-text p1-name" placeholder="Имя спутника" style="margin-bottom:10px;">
+                <div class="guest-header">
+                    <label style="margin:0;">Имя и Фамилия</label>
+                    <button type="button" class="remove-guest-btn" onclick="removeGuest(this)">Убрать гостя</button>
                 </div>
-                <div class="form-group" id="plus-one-drinks-wrap-${index}">
+                <input type="text" class="input-text p1-name" placeholder="Имя спутника" style="margin-bottom:10px;">
+                
+                <div class="form-group" id="plus-one-drinks-wrap-${index}" style="margin-bottom:10px;">
                     <label>Напитки</label>
-                    <input type="text" class="input-text p1-drinks" placeholder="Напитки" style="margin-bottom:10px;">
+                    <input type="text" class="input-text p1-drinks" placeholder="Напитки">
                 </div>
                 <div class="form-group" id="plus-one-menu-wrap-${index}" style="margin-bottom:0;">
                     <label>Меню</label>
                     <input type="text" class="input-text p1-menu" placeholder="Меню">
+                </div>
+                
+                <div class="child-toggle-row">
+                    <label style="margin:0;">Это ребёнок?</label>
+                    <label class="switch"><input type="checkbox" onchange="toggleChild(this)"><span class="slider"></span></label>
+                </div>
+                <div class="form-group child-age-wrap hidden" style="margin-bottom:0;">
+                    <label>Сколько лет?</label>
+                    <input type="text" class="input-text p1-age" placeholder="Возраст ребенка">
                 </div>
                 <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
             `;
             
             container.appendChild(div);
             
-            // Сразу применяем настройки видимости для новых полей
+            // Применяем настройки видимости
             const dWrap = document.getElementById(`plus-one-drinks-wrap-${index}`);
             const mWrap = document.getElementById(`plus-one-menu-wrap-${index}`);
             if (dWrap) dWrap.style.display = allSettings.show_drinks ? 'block' : 'none';
             if (mWrap) mWrap.style.display = allSettings.show_menu ? 'block' : 'none';
+        }
+
+        function removeGuest(btn) {
+            const item = btn.closest('.plus-one-guest-item');
+            if(item) item.remove();
+        }
+
+        function toggleChild(checkbox) {
+            const item = checkbox.closest('.plus-one-guest-item');
+            const ageWrap = item.querySelector('.child-age-wrap');
+            if (checkbox.checked) {
+                ageWrap.classList.remove('hidden');
+            } else {
+                ageWrap.classList.add('hidden');
+                ageWrap.querySelector('input').value = ''; // очищаем если отменили
+            }
         }
 
         function startTimer(dateStr) {
@@ -1017,13 +1072,23 @@
             btn.disabled = true; statusEl.innerText = 'Отправка...'; statusEl.style.color = '#333';
 
             // Собираем всех +1 гостей
-            let p1Names = [], p1Drinks = [], p1Menus = [];
+            let p1Names = [];
             document.querySelectorAll('.plus-one-guest-item').forEach(div => {
                 let n = div.querySelector('.p1-name').value.trim();
-                let d = div.querySelector('.p1-drinks').value.trim();
-                let m = div.querySelector('.p1-menu').value.trim();
                 if (n) {
-                    p1Names.push(`${n} (${d || '-'}, ${m || '-'})`);
+                    let d = div.querySelector('.p1-drinks').value.trim() || '-';
+                    let m = div.querySelector('.p1-menu').value.trim() || '-';
+                    
+                    // Проверяем на ребенка
+                    const isChild = div.querySelector('.child-toggle-row input').checked;
+                    const age = isChild ? div.querySelector('.p1-age').value.trim() : '';
+                    
+                    let infoStr = `${n} (Напитки: ${d}, Меню: ${m})`;
+                    if (isChild) {
+                        infoStr = `${n} [РЕБЕНОК${age ? ', ' + age + ' лет' : ''}]`;
+                    }
+                    
+                    p1Names.push(infoStr);
                 }
             });
 
@@ -1033,7 +1098,7 @@
                 drinks: Array.from(document.querySelectorAll('input[name="drinks"]:checked')).map(cb => cb.value).join(', '),
                 menu: document.querySelector('input[name="menu"]:checked')?.value || '',
                 plus_one_name: document.getElementById('plus-one-toggle').checked ? p1Names.join('; ') : '',
-                plus_one_drinks: '', // Теперь всё хранится в plus_one_name для удобства
+                plus_one_drinks: '', 
                 plus_one_menu: '',
                 transfer: document.querySelector('input[name="transfer"]:checked')?.value || '',
                 transfer_back: document.querySelector('input[name="transfer_back"]:checked')?.value || '',
@@ -1055,7 +1120,8 @@
                 statusEl.style.color = 'green';
                 document.getElementById('rsvp-form').reset();
                 document.getElementById('plus-one-form').classList.add('hidden');
-                // Удаляем добавленных гостей, оставляя только первого
+                
+                // Очищаем добавленных гостей
                 const container = document.getElementById('plus-one-guests-container');
                 while(container.children.length > 1) {
                     container.removeChild(container.lastChild);
@@ -1064,15 +1130,25 @@
             }
         });
 
-        // --- ИНИЦИАЛИЗАЦИЯ ---
+        // --- ИНИЦИАЛИЗАЦИЯ (Оптимизирована для скорости) ---
         async function initSite() {
-            const { data: settings, error: errSettings } = await supabaseClient.from('site_settings').select('*').single();
-            if (settings) { allSettings = settings; applySettingsToUI(); }
-            
-            const { data: content, error: errContent } = await supabaseClient.from('site_content').select('*');
-            if (content) { 
-                content.forEach(i => siteData[i.key] = i.value); 
-                applyContentToUI(); 
+            try {
+                // Запускаем оба запроса параллельно, чтобы сэкономить время
+                const [settingsRes, contentRes] = await Promise.all([
+                    supabaseClient.from('site_settings').select('*').single(),
+                    supabaseClient.from('site_content').select('*')
+                ]);
+
+                if (settingsRes.data) { 
+                    allSettings = settingsRes.data; 
+                    applySettingsToUI(); 
+                }
+                if (contentRes.data) { 
+                    contentRes.data.forEach(i => siteData[i.key] = i.value); 
+                    applyContentToUI(); 
+                }
+            } catch (err) {
+                console.error("Ошибка загрузки данных:", err);
             }
         }
 
