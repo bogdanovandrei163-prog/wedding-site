@@ -11,7 +11,7 @@
         :root { --bg: #fcf9f5; --text: #4a3b32; --accent: #8b3a3a; --font-t: 'Cormorant Garamond', serif; --font-p: 'Montserrat', sans-serif; }
         * { box-sizing: border-box; }
         
-        /* ФОН ПО БОКАМ */
+        /* ФОН ПО БОКАМ (для компьютера) */
         body { 
             margin: 0; padding: 0; 
             background-color: #e8e0d5;
@@ -22,7 +22,7 @@
             -webkit-font-smoothing: antialiased; 
         }
 
-        /* ОСНОВНОЙ КОНТЕЙНЕР */
+        /* ОСНОВНОЙ КОНТЕЙНЕР САЙТА */
         #site-wrapper {
             max-width: 1000px;
             margin: 0 auto;
@@ -37,14 +37,25 @@
         
         section { padding: 30px 20px; max-width: 800px; margin: 0 auto; }
         
-        /* ПРИВЕТСТВЕННЫЙ ЭКРАН */
+        /* ПРИВЕТСТВЕННЫЙ ЭКРАН (Обертка) */
         #welcome-screen { 
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            z-index: 99990; 
+            display: flex; justify-content: center; /* Центрируем контент по горизонтали */
+            background: transparent; /* Прозрачный фон, чтобы видеть body (цветы по бокам) */
+        }
+        
+        /* ВНУТРЕННИЙ КОНТЕЙНЕР ПРИВЕТСТВИЯ (Само фото) */
+        .welcome-inner {
+            width: 100%;
+            max-width: 1000px; /* Ширина как у сайта */
+            height: 100%;
             background-color: var(--bg);
             background-size: cover;
             background-position: center;
-            z-index: 99990; 
             display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.3); /* Тень, как у сайта */
         }
         
         /* Кнопка внизу экрана */
@@ -187,22 +198,27 @@
             .sidebar { width: 100%; display: flex; overflow-x: auto; padding: 10px; border-right: none; border-bottom: 1px solid #ddd; }
             .menu-item { white-space: nowrap; padding: 10px; margin-bottom: 0; margin-right: 5px; }
             .admin-content { padding: 15px; }
-            #welcome-screen h1 { font-size: 3rem; }
+            
+            /* Адаптация приветственного экрана */
+            .welcome-inner h1 { font-size: 3rem !important; }
+            .pulse-btn { bottom: 30px; width: 80%; max-width: 300px; font-size: 1rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ПРИВЕТСТВЕННЫЙ ЭКРАН (Порядок элементов изменен) -->
+    <!-- ПРИВЕТСТВЕННЫЙ ЭКРАН -->
     <div id="welcome-screen">
-        <h1 style="font-size: 4.5rem; margin: 0;">
-            <span id="welcome-groom">...</span> <span class="amp">&</span> <span id="welcome-bride">...</span>
-        </h1>
-        <p style="letter-spacing: 3px; text-transform: uppercase; font-size: 0.9rem; margin-top: 20px;">Приглашение на свадьбу</p>
-        <div class="date" id="welcome-date" style="font-size: 1.5rem; margin-top: 10px; letter-spacing: 3px;">...</div>
-        
-        <!-- Кнопка закреплена внизу -->
-        <button class="pulse-btn" onclick="openInvite()">Открыть приглашение</button>
+        <div class="welcome-inner" id="welcome-inner-bg">
+            <h1 style="font-size: 4.5rem; margin: 0;">
+                <span id="welcome-groom">...</span> <span class="amp">&</span> <span id="welcome-bride">...</span>
+            </h1>
+            <p style="letter-spacing: 3px; text-transform: uppercase; font-size: 0.9rem; margin-top: 20px;">Приглашение на свадьбу</p>
+            <div class="date" id="welcome-date" style="font-size: 1.5rem; margin-top: 10px; letter-spacing: 3px;">...</div>
+            
+            <!-- Кнопка закреплена внизу -->
+            <button class="pulse-btn" onclick="openInvite()">Открыть приглашение</button>
+        </div>
     </div>
 
     <div id="secret-trigger"></div>
@@ -612,7 +628,7 @@
         // --- ПРИВЕТСТВЕННЫЙ ЭКРАН (Мгновенное скрытие) ---
         function openInvite() {
             const welcome = document.getElementById('welcome-screen');
-            welcome.style.display = 'none'; // Резко исчезает
+            welcome.style.display = 'none'; 
             document.getElementById('guests-section').scrollIntoView({ behavior: 'smooth' });
         }
 
@@ -908,7 +924,8 @@
             if(siteData.hero_bride) document.getElementById('welcome-bride').innerText = siteData.hero_bride;
             if(siteData.hero_date) document.getElementById('welcome-date').innerText = siteData.hero_date;
             if(siteData.hero_bg) {
-                document.getElementById('welcome-screen').style.background = `linear-gradient(rgba(252, 249, 245, 0.6), rgba(252, 249, 245, 0.6)), url('${siteData.hero_bg}') center/cover`;
+                // Применяем фон к внутреннему контейнеру, чтобы на ПК по бокам были видны цветы
+                document.getElementById('welcome-inner-bg').style.background = `linear-gradient(rgba(252, 249, 245, 0.6), rgba(252, 249, 245, 0.6)), url('${siteData.hero_bg}') center/cover`;
             }
 
             if(siteData.side_bg) document.body.style.backgroundImage = `url('${siteData.side_bg}')`;
