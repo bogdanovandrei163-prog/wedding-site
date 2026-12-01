@@ -11,7 +11,7 @@
         :root { --bg: #fcf9f5; --text: #4a3b32; --accent: #8b3a3a; --font-t: 'Cormorant Garamond', serif; --font-p: 'Montserrat', sans-serif; }
         * { box-sizing: border-box; }
         
-        /* ФОН ПО БОКАМ */
+        /* ФОН ПО БОКАМ (Пионы) */
         body { 
             margin: 0; padding: 0; 
             background-color: #e8e0d5;
@@ -20,10 +20,10 @@
             background-attachment: fixed; 
             color: var(--text); font-family: var(--font-p); text-align: center; line-height: 1.6; 
             -webkit-font-smoothing: antialiased; 
-            overflow: hidden; /* Блокируем скролл, пока грузится */
+            overflow: hidden;
         }
         
-        body.loaded { overflow: auto; } /* Разрешаем скролл после загрузки */
+        body.loaded { overflow: auto; }
 
         /* --- ЭКРАН ЗАГРУЗКИ --- */
         #loader {
@@ -45,7 +45,6 @@
             100% { transform: scale(1); opacity: 0.7; }
         }
 
-        /* Скрываем контент до полной загрузки */
         #welcome-screen, #site-wrapper {
             opacity: 0;
             transition: opacity 0.6s ease;
@@ -61,7 +60,14 @@
             min-height: 100vh;
         }
 
+        /* --- ЕДИНЫЙ СТИЛЬ ЗАГОЛОВКОВ (П.6) --- */
         h1, h2, h3 { font-family: var(--font-t); font-weight: 400; margin-bottom: 15px; }
+        .section-title { 
+            font-family: var(--font-t); 
+            color: var(--accent); 
+            font-size: 2.2rem; 
+            margin-bottom: 20px; 
+        }
         .amp { color: var(--accent); font-style: italic; }
         
         section { padding: 30px 20px; max-width: 800px; margin: 0 auto; }
@@ -131,16 +137,24 @@
         .info-box { text-align: center; background: transparent; padding: 20px; border-radius: 15px; border: 4px double var(--accent); margin: 30px auto; max-width: 600px; }
         .info-box h4 { font-family: var(--font-t); font-size: 1.6rem; color: var(--accent); margin-top: 0; margin-bottom: 10px; }
 
-        /* СЛАЙДЕР */
+        /* СЛАЙДЕР (П.5 - Увеличен) */
         .slider-wrapper { position: relative; max-width: 800px; margin: 20px auto; overflow: hidden; border-radius: 15px; background: #fdfaf5; }
         .slider-track { display: flex; transition: transform 0.3s ease-in-out; }
-        .slider-track img { width: 100%; height: 450px; object-fit: contain; flex-shrink: 0; }
+        .slider-track img { width: 100%; height: 600px; object-fit: contain; flex-shrink: 0; }
         .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.8); border: none; font-size: 24px; padding: 10px 15px; cursor: pointer; border-radius: 50%; color: var(--accent); z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
         .slider-prev { left: 10px; }
         .slider-next { right: 10px; }
 
-        /* --- АНКЕТА ГОСТЯ --- */
-        .form-container { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: left; }
+        /* --- АНКЕТА ГОСТЯ (П.7) --- */
+        .anketa-wrapper {
+            border: 4px double var(--accent);
+            border-radius: 20px;
+            padding: 40px 30px;
+            background: #f4efe8; /* Ваш цвет */
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .form-container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: left; }
         .form-main-wrapper { border: 1px solid #e0dcd5; padding: 20px; border-radius: 15px; margin-bottom: 20px; }
         .bordered-group { border: 1px solid #e0dcd5; padding: 20px; border-radius: 15px; margin-bottom: 20px; }
         .form-group { margin-bottom: 20px; }
@@ -212,15 +226,27 @@
         input:checked + .slider:before { transform: translateX(20px); }
         .hidden { display: none !important; }
 
+        /* Статистика в админке */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 20px; }
+        .stat-box { background: #f9fafb; border: 1px solid #eee; border-radius: 8px; padding: 15px; text-align: center; }
+        .stat-box .num { font-size: 1.5rem; font-weight: bold; color: #7c3aed; }
+        .stat-box .label { font-size: 0.8rem; color: #666; margin-top: 5px; }
+        
+        /* Кнопки сортировки фото */
+        .photo-controls { display: flex; justify-content: center; gap: 5px; margin-top: 5px; }
+        .photo-btn { background: #eee; border: none; border-radius: 3px; cursor: pointer; padding: 2px 8px; font-weight: bold; }
+        .photo-btn:hover { background: #ddd; }
+
         /* --- АДАПТИВНОСТЬ --- */
         @media (max-width: 768px) {
             .hero h1 { font-size: 3rem; }
             section { padding: 20px 15px; }
+            .anketa-wrapper { padding: 20px 10px; }
             .form-container { padding: 15px; }
             .form-main-wrapper, .bordered-group { padding: 15px; }
             .calendar { gap: 5px; padding: 10px; }
             .calendar div { padding: 5px; font-size: 0.7rem; }
-            .slider-track img { height: 250px; }
+            .slider-track img { height: 300px; }
             .admin-panel { flex-direction: column; height: 95%; width: 95%; }
             .sidebar { width: 100%; display: flex; overflow-x: auto; padding: 10px; border-right: none; border-bottom: 1px solid #ddd; }
             .menu-item { white-space: nowrap; padding: 10px; margin-bottom: 0; margin-right: 5px; }
@@ -233,7 +259,7 @@
 </head>
 <body>
 
-    <!-- ЭКРАН ЗАГРУЗКИ (Показывается только при первом заходе) -->
+    <!-- ЭКРАН ЗАГРУЗКИ -->
     <div id="loader">
         <div class="loader-heart">А & Д</div>
         <p style="margin-top: 15px; letter-spacing: 2px; font-size: 0.8rem; color: #888;">Загрузка...</p>
@@ -248,7 +274,6 @@
             <p style="letter-spacing: 3px; text-transform: uppercase; font-size: 0.9rem; margin-top: 20px;">Приглашение на свадьбу</p>
             <div class="date" id="welcome-date" style="font-size: 1.5rem; margin-top: 10px; letter-spacing: 3px;">...</div>
             
-            <!-- Кнопка закреплена внизу -->
             <button class="pulse-btn" onclick="openInvite()">Открыть приглашение</button>
         </div>
     </div>
@@ -257,7 +282,7 @@
 
     <div id="site-wrapper">
         
-        <!-- ОБЛОЖКА (Сайт) -->
+        <!-- ОБЛОЖКА -->
         <header class="hero" id="hero-section">
             <h1><span id="groom-name">...</span> <span class="amp">&</span> <span id="bride-name">...</span></h1>
             <p>Приглашение на свадьбу</p>
@@ -266,7 +291,7 @@
 
         <!-- ДОРОГИЕ ГОСТИ -->
         <section id="guests-section">
-            <h2>Дорогие гости!</h2>
+            <h2 class="section-title">Дорогие гости</h2>
             <p id="guests-text">...</p>
             <p style="margin-top: 20px; font-style: italic;" id="guests-signature">...</p>
             
@@ -289,7 +314,7 @@
 
         <!-- ПРОГРАММА ДНЯ -->
         <section>
-            <h2>Программа дня</h2>
+            <h2 class="section-title">Программа дня</h2>
             <div id="program-list"></div>
         </section>
 
@@ -297,7 +322,7 @@
 
         <!-- МЕСТО ПРОВЕДЕНИЯ -->
         <section>
-            <h2>Где всё произойдёт</h2>
+            <h2 class="section-title">Где всё произойдёт</h2>
             <img id="venue-photo" src="" class="venue-img" alt="Ресторан">
             <h3 id="venue-name" class="venue-name">...</h3>
             <p id="venue-address" style="font-size: 1.1rem; margin-bottom: 20px;">...</p>
@@ -312,7 +337,7 @@
 
         <!-- ИСТОРИЯ -->
         <section>
-            <h2>Наша история</h2>
+            <h2 class="section-title">Наша история</h2>
             <p id="story-text" style="margin-bottom: 20px;"></p>
             
             <div class="slider-wrapper" id="story-slider-wrapper" style="display:none;">
@@ -324,132 +349,133 @@
 
         <div class="divider">А & Д</div>
 
-        <!-- АНКЕТА ГОСТЯ -->
-        <section style="background-color: #f4efe8;">
-            <h2 style="font-size: 3rem; margin-bottom: 5px;">Анкета гостя</h2>
-            <p style="margin-bottom: 30px; color: #666;">Просим вас ответить на несколько вопросов</p>
-            
-            <form id="rsvp-form" class="form-container">
-                <div class="form-main-wrapper">
-                    <div class="form-group">
-                        <label>Имя гостя *</label>
-                        <input type="text" id="name" class="input-text" required placeholder="Ваше Имя и Фамилия">
-                    </div>
-                    <div class="form-group">
-                        <label>Вы придёте? *</label>
-                        <div class="radio-group">
-                            <label><input type="radio" name="attendance" value="Приду" required><span>Приду</span></label>
-                            <label><input type="radio" name="attendance" value="Не смогу"><span>Не смогу</span></label>
-                            <label><input type="radio" name="attendance" value="Возможно"><span>Возможно</span></label>
+        <!-- АНКЕТА ГОСТЯ (Окружена двойной рамкой - П.7) -->
+        <section>
+            <div class="anketa-wrapper">
+                <h2 class="section-title" style="margin-bottom: 5px;">Анкета гостя</h2>
+                <p style="margin-bottom: 30px; color: #666;">Просим вас ответить на несколько вопросов</p>
+                
+                <form id="rsvp-form" class="form-container">
+                    <div class="form-main-wrapper">
+                        <div class="form-group">
+                            <label>Имя гостя *</label>
+                            <input type="text" id="name" class="input-text" required placeholder="Ваше Имя и Фамилия">
                         </div>
-                    </div>
-                </div>
-
-                <div class="bordered-group" id="group-drinks-menu">
-                    <div class="form-group" id="block-drinks">
-                        <label>Напитки (необязательно)</label>
-                        <div class="pill-group" id="drinks-options"></div>
-                    </div>
-                    <div class="form-group" id="block-menu">
-                        <label>Меню</label>
-                        <div class="pill-group" id="menu-options"></div>
-                    </div>
-                </div>
-
-                <!-- Плюс один гость -->
-                <div class="form-group" id="block-plus-one">
-                    <div class="toggle-row" style="border:none; padding:0; margin-bottom: 10px;">
-                        <label>Со мной будет ещё кто-то</label>
-                        <label class="switch"><input type="checkbox" id="plus-one-toggle" onchange="togglePlusOne()"><span class="slider"></span></label>
-                    </div>
-                    <div id="plus-one-form" class="plus-one-block hidden">
-                        <div id="plus-one-guests-container">
-                            <!-- Первый добавленный гость -->
-                            <div class="plus-one-guest-item" id="plus-guest-0">
-                                <div class="guest-header">
-                                    <label style="margin:0;">Имя и Фамилия</label>
-                                </div>
-                                <input type="text" class="input-text p1-name" placeholder="Имя спутника" style="margin-bottom:10px;">
-                                
-                                <div class="form-group" id="plus-one-drinks-wrap-0" style="margin-bottom:10px;">
-                                    <label>Напитки</label>
-                                    <input type="text" class="input-text p1-drinks" placeholder="Напитки">
-                                </div>
-                                <div class="form-group" id="plus-one-menu-wrap-0" style="margin-bottom:0;">
-                                    <label>Меню</label>
-                                    <input type="text" class="input-text p1-menu" placeholder="Меню">
-                                </div>
-                                <div class="child-toggle-row">
-                                    <label style="margin:0;">Это ребёнок?</label>
-                                    <label class="switch"><input type="checkbox" onchange="toggleChild(this)"><span class="slider"></span></label>
-                                </div>
-                                <div class="form-group child-age-wrap hidden" style="margin-bottom:0;">
-                                    <label>Сколько лет?</label>
-                                    <input type="text" class="input-text p1-age" placeholder="Возраст ребенка">
-                                </div>
-                                <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+                        <div class="form-group">
+                            <label>Вы придёте? *</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="attendance" value="Приду" required><span>Приду</span></label>
+                                <label><input type="radio" name="attendance" value="Не смогу"><span>Не смогу</span></label>
+                                <label><input type="radio" name="attendance" value="Возможно"><span>Возможно</span></label>
                             </div>
                         </div>
-                        <button type="button" class="add-guest-btn" onclick="addMoreGuest()">+ Добавить ещё</button>
                     </div>
-                </div>
 
-                <div class="bordered-group">
-                    <div class="form-group" id="block-transfer">
-                        <label>Нужен ли трансфер на свадьбу?</label>
-                        <div class="radio-group">
-                            <label><input type="radio" name="transfer" value="Да"><span>Да</span></label>
-                            <label><input type="radio" name="transfer" value="Нет"><span>Нет</span></label>
+                    <div class="bordered-group" id="group-drinks-menu">
+                        <div class="form-group" id="block-drinks">
+                            <label>Напитки (необязательно)</label>
+                            <div class="pill-group" id="drinks-options"></div>
+                        </div>
+                        <div class="form-group" id="block-menu">
+                            <label>Меню</label>
+                            <div class="pill-group" id="menu-options"></div>
                         </div>
                     </div>
-                    <div class="form-group" id="block-transfer-back">
-                        <label>Нужен ли трансфер после банкета?</label>
-                        <div class="radio-group">
-                            <label><input type="radio" name="transfer_back" value="Да"><span>Да</span></label>
-                            <label><input type="radio" name="transfer_back" value="Нет"><span>Нет</span></label>
-                        </div>
-                    </div>
-                    <div class="form-group" id="block-accommodation">
-                        <label>Нужно ли помочь с размещением?</label>
-                        <div class="radio-group">
-                            <label><input type="radio" name="accommodation" value="Да"><span>Да</span></label>
-                            <label><input type="radio" name="accommodation" value="Нет"><span>Нет</span></label>
-                        </div>
-                    </div>
-                    <div class="form-group" id="block-day2" style="margin-bottom:0;">
-                        <label>Будете ли вы на втором дне?</label>
-                        <div class="radio-group">
-                            <label><input type="radio" name="day2" value="Да"><span>Да</span></label>
-                            <label><input type="radio" name="day2" value="Нет"><span>Нет</span></label>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="bordered-group">
-                    <div class="form-group" id="block-music">
-                        <label>Какие песни добавить в плейлист?</label>
-                        <input type="text" id="music" class="input-text" placeholder="Пропишите до 5 песен, не обязательно">
+                    <!-- Плюс один гость -->
+                    <div class="form-group" id="block-plus-one">
+                        <div class="toggle-row" style="border:none; padding:0; margin-bottom: 10px;">
+                            <label>Со мной будет ещё кто-то</label>
+                            <label class="switch"><input type="checkbox" id="plus-one-toggle" onchange="togglePlusOne()"><span class="slider"></span></label>
+                        </div>
+                        <div id="plus-one-form" class="plus-one-block hidden">
+                            <div id="plus-one-guests-container">
+                                <div class="plus-one-guest-item" id="plus-guest-0">
+                                    <div class="guest-header">
+                                        <label style="margin:0;">Имя и Фамилия</label>
+                                    </div>
+                                    <input type="text" class="input-text p1-name" placeholder="Имя спутника" style="margin-bottom:10px;">
+                                    
+                                    <div class="form-group" id="plus-one-drinks-wrap-0" style="margin-bottom:10px;">
+                                        <label>Напитки</label>
+                                        <input type="text" class="input-text p1-drinks" placeholder="Напитки">
+                                    </div>
+                                    <div class="form-group" id="plus-one-menu-wrap-0" style="margin-bottom:0;">
+                                        <label>Меню</label>
+                                        <input type="text" class="input-text p1-menu" placeholder="Меню">
+                                    </div>
+                                    <div class="child-toggle-row">
+                                        <label style="margin:0;">Это ребёнок?</label>
+                                        <label class="switch"><input type="checkbox" onchange="toggleChild(this)"><span class="slider"></span></label>
+                                    </div>
+                                    <div class="form-group child-age-wrap hidden" style="margin-bottom:0;">
+                                        <label>Сколько лет?</label>
+                                        <input type="text" class="input-text p1-age" placeholder="Возраст ребенка">
+                                    </div>
+                                    <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+                                </div>
+                            </div>
+                            <button type="button" class="add-guest-btn" onclick="addMoreGuest()">+ Добавить ещё</button>
+                        </div>
                     </div>
-                    <div class="form-group" id="block-arrival">
-                        <label>Когда планируете приехать?</label>
-                        <input type="text" id="arrival" class="input-text" placeholder="К церемонии, к банкету...">
-                    </div>
-                    <div class="form-group" id="block-comment" style="margin-bottom:0;">
-                        <label>Что ещё нам важно знать?</label>
-                        <textarea id="comment" class="input-text" rows="3" placeholder="Пожелания, уточнения..."></textarea>
-                    </div>
-                </div>
 
-                <button type="submit" class="btn" id="submit-btn">Отправить ответ</button>
-                <p id="status" style="text-align: center; margin-top: 15px; font-weight: 500;"></p>
-            </form>
+                    <div class="bordered-group">
+                        <div class="form-group" id="block-transfer">
+                            <label>Нужен ли трансфер на свадьбу?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="transfer" value="Да"><span>Да</span></label>
+                                <label><input type="radio" name="transfer" value="Нет"><span>Нет</span></label>
+                            </div>
+                        </div>
+                        <div class="form-group" id="block-transfer-back">
+                            <label>Нужен ли трансфер после банкета?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="transfer_back" value="Да"><span>Да</span></label>
+                                <label><input type="radio" name="transfer_back" value="Нет"><span>Нет</span></label>
+                            </div>
+                        </div>
+                        <div class="form-group" id="block-accommodation">
+                            <label>Нужно ли помочь с размещением?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="accommodation" value="Да"><span>Да</span></label>
+                                <label><input type="radio" name="accommodation" value="Нет"><span>Нет</span></label>
+                            </div>
+                        </div>
+                        <div class="form-group" id="block-day2" style="margin-bottom:0;">
+                            <label>Будете ли вы на втором дне?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="day2" value="Да"><span>Да</span></label>
+                                <label><input type="radio" name="day2" value="Нет"><span>Нет</span></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bordered-group">
+                        <div class="form-group" id="block-music">
+                            <label>Какие песни добавить в плейлист?</label>
+                            <input type="text" id="music" class="input-text" placeholder="Пропишите до 5 песен, не обязательно">
+                        </div>
+                        <div class="form-group" id="block-arrival">
+                            <label>Когда планируете приехать?</label>
+                            <input type="text" id="arrival" class="input-text" placeholder="К церемонии, к банкету...">
+                        </div>
+                        <div class="form-group" id="block-comment" style="margin-bottom:0;">
+                            <label>Что ещё нам важно знать?</label>
+                            <textarea id="comment" class="input-text" rows="3" placeholder="Пожелания, уточнения..."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn" id="submit-btn">Отправить ответ</button>
+                    <p id="status" style="text-align: center; margin-top: 15px; font-weight: 500;"></p>
+                </form>
+            </div>
         </section>
 
         <div class="divider">А & Д</div>
 
         <!-- КОНТАКТЫ -->
         <section id="contacts-section">
-            <h2>Остались вопросы?</h2>
+            <h2 class="section-title">Остались вопросы</h2>
             <p>По всем вопросам можно написать или позвонить нам:</p>
             <div class="contacts-container">
                 <div class="contact-card">
@@ -502,6 +528,10 @@
             <div class="admin-content">
                 <div id="tab-responses">
                     <h2>Ответы гостей</h2>
+                    
+                    <!-- СВОДНАЯ ТАБЛИЦА (П.1) -->
+                    <div id="admin-stats" class="stats-grid"></div>
+
                     <div id="responses-list"></div>
                 </div>
 
@@ -567,7 +597,7 @@
                         <h3>5. Наша история</h3>
                         <label>Текст истории</label>
                         <textarea id="inp-story_text" class="admin-input" rows="4"></textarea>
-                        <label>Фотографии (до 15 шт.)</label>
+                        <label>Фотографии (до 20 шт.)</label>
                         <div style="display:flex; gap:10px; align-items:center; margin-bottom: 10px;">
                             <input type="file" id="file-story" accept="image/*" multiple>
                             <button class="admin-btn" onclick="uploadStoryPhotos()">Загрузить фото</button>
@@ -671,7 +701,7 @@
                 document.getElementById('loader').style.display = 'none';
                 document.getElementById('welcome-screen').style.opacity = '1';
                 document.getElementById('site-wrapper').style.opacity = '1';
-                document.body.classList.add('loaded'); // Разрешаем скролл
+                document.body.classList.add('loaded');
             }, 500);
         }
 
@@ -716,6 +746,7 @@
         async function loadAdminData() {
             const { data: rsvps } = await supabaseClient.from('rsvp').select('*').order('created_at', { ascending: false });
             if (rsvps) {
+                renderAdminStats(rsvps); // Вызов функции статистики (П.1)
                 document.getElementById('responses-list').innerHTML = rsvps.map(g => `
                     <div class="admin-card" style="border-left: 4px solid #7c3aed;">
                         <div style="display:flex; justify-content:space-between;">
@@ -768,6 +799,61 @@
             loadAdminData();
         }
 
+        // --- СВОДНАЯ СТАТИСТИКА (П.1) ---
+        function renderAdminStats(rsvps) {
+            const stats = {
+                total: rsvps.length,
+                yes: 0, no: 0, maybe: 0,
+                transfer: 0, transferBack: 0, accommodation: 0, day2: 0,
+                drinks: {}, menu: {}
+            };
+
+            rsvps.forEach(r => {
+                if (r.attendance === 'Приду') stats.yes++;
+                else if (r.attendance === 'Не смогу') stats.no++;
+                else if (r.attendance === 'Возможно') stats.maybe++;
+
+                if (r.transfer === 'Да') stats.transfer++;
+                if (r.transfer_back === 'Да') stats.transferBack++;
+                if (r.accommodation === 'Да') stats.accommodation++;
+                if (r.day2 === 'Да') stats.day2++;
+
+                if (r.drinks) {
+                    r.drinks.split(',').forEach(d => {
+                        d = d.trim();
+                        if(d) stats.drinks[d] = (stats.drinks[d] || 0) + 1;
+                    });
+                }
+                if (r.menu) {
+                    stats.menu[r.menu] = (stats.menu[r.menu] || 0) + 1;
+                }
+            });
+
+            const drinksHtml = Object.entries(stats.drinks).map(([k, v]) => `<span style="font-size:12px; display:inline-block; margin-right:8px;">${k}: <b>${v}</b></span>`).join('');
+            const menuHtml = Object.entries(stats.menu).map(([k, v]) => `<span style="font-size:12px; display:inline-block; margin-right:8px;">${k}: <b>${v}</b></span>`).join('');
+
+            document.getElementById('admin-stats').innerHTML = `
+                <div class="stat-box"><div class="num">${stats.total}</div><div class="label">Всего ответов</div></div>
+                <div class="stat-box"><div class="num" style="color:green;">${stats.yes}</div><div class="label">Придут</div></div>
+                <div class="stat-box"><div class="num" style="color:#f59e0b;">${stats.maybe}</div><div class="label">Возможно</div></div>
+                <div class="stat-box"><div class="num" style="color:red;">${stats.no}</div><div class="label">Не придут</div></div>
+                
+                <div class="stat-box" style="grid-column: 1 / -1; text-align:left;">
+                    <div class="label" style="margin-bottom:5px;">Напитки:</div>
+                    <div>${drinksHtml || '-'}</div>
+                </div>
+                <div class="stat-box" style="grid-column: 1 / -1; text-align:left;">
+                    <div class="label" style="margin-bottom:5px;">Меню:</div>
+                    <div>${menuHtml || '-'}</div>
+                </div>
+                
+                <div class="stat-box"><div class="num">${stats.transfer}</div><div class="label">Нужен трансфер</div></div>
+                <div class="stat-box"><div class="num">${stats.transferBack}</div><div class="label">Трансфер обратно</div></div>
+                <div class="stat-box"><div class="num">${stats.accommodation}</div><div class="label">Нужно жилье</div></div>
+                <div class="stat-box"><div class="num">${stats.day2}</div><div class="label">Будут на 2-й день</div></div>
+            `;
+        }
+
         // --- СОХРАНЕНИЕ КОНТЕНТА ---
         async function saveSectionContent(keys) {
             for (let key of keys) {
@@ -775,7 +861,6 @@
                 await supabaseClient.from('site_content').update({ value: val }).eq('key', key);
                 siteData[key] = val;
             }
-            // Обновляем кэш
             localStorage.setItem('wedding_content', JSON.stringify(siteData));
             alert('Раздел сохранен!');
             applyContentToUI();
@@ -787,7 +872,6 @@
                 await supabaseClient.from('site_settings').update({ [key]: val }).eq('id', 1);
                 allSettings[key] = val;
             }
-            // Обновляем кэш
             localStorage.setItem('wedding_settings', JSON.stringify(allSettings));
             alert('Опции сохранены!');
             applySettingsToUI();
@@ -796,7 +880,6 @@
         async function toggleSetting(key, value) {
             await supabaseClient.from('site_settings').update({ [key]: value }).eq('id', 1);
             allSettings[key] = value;
-            // Обновляем кэш
             localStorage.setItem('wedding_settings', JSON.stringify(allSettings));
             applySettingsToUI();
         }
@@ -809,7 +892,7 @@
             const combined = `${dateVal}T${timeVal}:00`;
             await supabaseClient.from('site_content').update({ value: combined }).eq('key', 'timer_date');
             siteData['timer_date'] = combined;
-            localStorage.setItem('wedding_content', JSON.stringify(siteData)); // Обновляем кэш
+            localStorage.setItem('wedding_content', JSON.stringify(siteData));
             alert('Время сохранено!');
             applyContentToUI();
         }
@@ -852,7 +935,7 @@
             });
             siteData['program_data'] = JSON.stringify(program);
             await supabaseClient.from('site_content').update({ value: siteData['program_data'] }).eq('key', 'program_data');
-            localStorage.setItem('wedding_content', JSON.stringify(siteData)); // Обновляем кэш
+            localStorage.setItem('wedding_content', JSON.stringify(siteData));
             alert('Программа сохранена!');
             applyContentToUI();
         }
@@ -870,7 +953,7 @@
             const { data: urlData } = supabaseClient.storage.from('wedding-photos').getPublicUrl(fileName);
             await supabaseClient.from('site_content').update({ value: urlData.publicUrl }).eq('key', key);
             siteData[key] = urlData.publicUrl;
-            localStorage.setItem('wedding_content', JSON.stringify(siteData)); // Обновляем кэш
+            localStorage.setItem('wedding_content', JSON.stringify(siteData));
             alert('Фото загружено!');
             applyContentToUI();
         }
@@ -883,7 +966,7 @@
             let photos = JSON.parse(siteData['story_photos'] || '[]');
             
             for (let i = 0; i < files.length; i++) {
-                if (photos.length >= 15) { alert('Максимум 15 фото'); break; }
+                if (photos.length >= 20) { alert('Максимум 20 фото'); break; } // Лимит увеличен (П.3)
                 const fileName = `story-${Date.now()}-${i}.${files[i].name.split('.').pop()}`;
                 const { error } = await supabaseClient.storage.from('wedding-photos').upload(fileName, files[i]);
                 if (!error) {
@@ -893,7 +976,7 @@
             }
             siteData['story_photos'] = JSON.stringify(photos);
             await supabaseClient.from('site_content').update({ value: siteData['story_photos'] }).eq('key', 'story_photos');
-            localStorage.setItem('wedding_content', JSON.stringify(siteData)); // Обновляем кэш
+            localStorage.setItem('wedding_content', JSON.stringify(siteData));
             renderStoryPhotosAdmin();
             applyContentToUI();
             input.value = '';
@@ -905,15 +988,38 @@
                 <div style="position:relative;">
                     <img src="${url}" style="width:80px; height:80px; object-fit:cover; border-radius:5px;">
                     <button onclick="removeStoryPhoto(${i})" style="position:absolute; top:-5px; right:-5px; background:red; color:white; border:none; border-radius:50%; width:20px; height:20px; cursor:pointer;">×</button>
+                    <div class="photo-controls">
+                        <button class="photo-btn" onclick="moveStoryPhoto(${i}, -1)">←</button>
+                        <button class="photo-btn" onclick="moveStoryPhoto(${i}, 1)">→</button>
+                    </div>
                 </div>
             `).join('');
         }
+
+        // Перемещение фото (П.3)
+        async function moveStoryPhoto(index, direction) {
+            let photos = JSON.parse(siteData['story_photos'] || '[]');
+            let newIndex = index + direction;
+            if (newIndex < 0 || newIndex >= photos.length) return; // За пределами массива
+
+            // Меняем местами
+            const temp = photos[index];
+            photos[index] = photos[newIndex];
+            photos[newIndex] = temp;
+
+            siteData['story_photos'] = JSON.stringify(photos);
+            await supabaseClient.from('site_content').update({ value: siteData['story_photos'] }).eq('key', 'story_photos');
+            localStorage.setItem('wedding_content', JSON.stringify(siteData));
+            renderStoryPhotosAdmin();
+            applyContentToUI();
+        }
+
         async function removeStoryPhoto(index) {
             let photos = JSON.parse(siteData['story_photos'] || '[]');
             photos.splice(index, 1);
             siteData['story_photos'] = JSON.stringify(photos);
             await supabaseClient.from('site_content').update({ value: siteData['story_photos'] }).eq('key', 'story_photos');
-            localStorage.setItem('wedding_content', JSON.stringify(siteData)); // Обновляем кэш
+            localStorage.setItem('wedding_content', JSON.stringify(siteData));
             renderStoryPhotosAdmin();
             applyContentToUI();
         }
@@ -934,7 +1040,6 @@
             document.getElementById('contacts-section').style.display = allSettings.show_contacts ? 'block' : 'none';
             document.getElementById('timer-section-wrapper').style.display = allSettings.show_timer ? 'block' : 'none';
 
-            // Управление видимостью полей внутри +1 гостя
             const plusOneItems = document.querySelectorAll('.plus-one-guest-item');
             plusOneItems.forEach((item, index) => {
                 const dWrap = document.getElementById(`plus-one-drinks-wrap-${index}`);
@@ -965,7 +1070,6 @@
         }
 
         function applyContentToUI() {
-            // Обновляем главный экран (Hero)
             if(siteData.hero_groom) document.getElementById('groom-name').innerText = siteData.hero_groom;
             if(siteData.hero_bride) document.getElementById('bride-name').innerText = siteData.hero_bride;
             if(siteData.hero_date) document.getElementById('hero-date').innerText = siteData.hero_date;
@@ -973,7 +1077,6 @@
                 document.getElementById('hero-section').style.background = `linear-gradient(rgba(252, 249, 245, 0.6), rgba(252, 249, 245, 0.6)), url('${siteData.hero_bg}') center/cover`;
             }
             
-            // Обновляем Приветственный экран (Dashboard)
             if(siteData.hero_groom) document.getElementById('welcome-groom').innerText = siteData.hero_groom;
             if(siteData.hero_bride) document.getElementById('welcome-bride').innerText = siteData.hero_bride;
             if(siteData.hero_date) document.getElementById('welcome-date').innerText = siteData.hero_date;
@@ -1057,7 +1160,6 @@
             }
         }
 
-        // Управление формой +1 (добавление, удаление, дети)
         function addMoreGuest() {
             const container = document.getElementById('plus-one-guests-container');
             const index = container.children.length; 
@@ -1095,7 +1197,6 @@
             
             container.appendChild(div);
             
-            // Применяем настройки видимости
             const dWrap = document.getElementById(`plus-one-drinks-wrap-${index}`);
             const mWrap = document.getElementById(`plus-one-menu-wrap-${index}`);
             if (dWrap) dWrap.style.display = allSettings.show_drinks ? 'block' : 'none';
@@ -1213,9 +1314,13 @@
             }
         });
 
-        // --- ИНИЦИАЛИЗАЦИЯ (С КЭШИРОВАНИЕМ) ---
+        // --- ИНИЦИАЛИЗАЦИЯ (П.4 - Загрузчик всегда виден) ---
         async function initSite() {
-            // 1. Пытаемся достать данные из памяти браузера для мгновенной загрузки
+            // 1. Всегда показываем загрузчик при старте
+            document.getElementById('loader').style.display = 'flex';
+            document.getElementById('loader').style.opacity = '1';
+            
+            // 2. Пытаемся достать данные из кэша, чтобы применить их моментально, как только загрузчик исчезнет
             const cachedContent = localStorage.getItem('wedding_content');
             const cachedSettings = localStorage.getItem('wedding_settings');
 
@@ -1224,10 +1329,9 @@
                 allSettings = JSON.parse(cachedSettings);
                 applySettingsToUI();
                 applyContentToUI();
-                revealSite(); // Показываем сайт моментально
             }
 
-            // 2. В фоне запрашиваем свежие данные из Supabase
+            // 3. В фоне запрашиваем свежие данные из Supabase
             try {
                 const [settingsRes, contentRes] = await Promise.all([
                     supabaseClient.from('site_settings').select('*').single(),
@@ -1236,21 +1340,22 @@
 
                 if (settingsRes.data) { 
                     allSettings = settingsRes.data; 
-                    localStorage.setItem('wedding_settings', JSON.stringify(allSettings)); // Обновляем кэш
+                    localStorage.setItem('wedding_settings', JSON.stringify(allSettings));
                     applySettingsToUI(); 
                 }
                 if (contentRes.data) { 
                     contentRes.data.forEach(i => siteData[i.key] = i.value); 
-                    localStorage.setItem('wedding_content', JSON.stringify(siteData)); // Обновляем кэш
+                    localStorage.setItem('wedding_content', JSON.stringify(siteData));
                     applyContentToUI(); 
                 }
             } catch (err) {
                 console.error("Ошибка загрузки данных:", err);
             } finally {
-                // Если кэша не было (первый заход), показываем сайт после загрузки
-                if (!cachedContent || !cachedSettings) {
+                // 4. Скрываем загрузчик ТОЛЬКО после того, как данные получены (или произошла ошибка)
+                // Добавляем небольшую задержку, чтобы загрузчик не мигал слишком быстро (для красоты)
+                setTimeout(() => {
                     revealSite();
-                }
+                }, 800); 
             }
         }
 
