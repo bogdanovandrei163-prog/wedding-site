@@ -20,9 +20,38 @@
             background-attachment: fixed; 
             color: var(--text); font-family: var(--font-p); text-align: center; line-height: 1.6; 
             -webkit-font-smoothing: antialiased; 
+            overflow: hidden; /* Блокируем скролл, пока грузится */
+        }
+        
+        body.loaded { overflow: auto; } /* Разрешаем скролл после загрузки */
+
+        /* --- ЭКРАН ЗАГРУЗКИ --- */
+        #loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg);
+            z-index: 999999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        .loader-heart {
+            font-family: var(--font-t);
+            font-size: 3rem;
+            color: var(--accent);
+            animation: pulse-heart 1.5s infinite;
+        }
+        @keyframes pulse-heart {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.7; }
         }
 
-        /* ОСНОВНОЙ КОНТЕЙНЕР */
+        /* Скрываем контент до полной загрузки */
+        #welcome-screen, #site-wrapper {
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        /* ОСНОВНОЙ КОНТЕЙНЕР САЙТА */
         #site-wrapper {
             max-width: 1000px;
             margin: 0 auto;
@@ -40,14 +69,23 @@
         /* ПРИВЕТСТВЕННЫЙ ЭКРАН */
         #welcome-screen { 
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            z-index: 99990; 
+            display: flex; justify-content: center; 
+            background: transparent; 
+        }
+        
+        .welcome-inner {
+            width: 100%;
+            max-width: 1000px;
+            height: 100%;
             background-color: var(--bg);
             background-size: cover;
             background-position: center;
-            z-index: 99990; 
             display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.3);
         }
         
-        /* Кнопка внизу экрана */
         .pulse-btn { 
             position: absolute;
             bottom: 50px;
@@ -187,22 +225,32 @@
             .sidebar { width: 100%; display: flex; overflow-x: auto; padding: 10px; border-right: none; border-bottom: 1px solid #ddd; }
             .menu-item { white-space: nowrap; padding: 10px; margin-bottom: 0; margin-right: 5px; }
             .admin-content { padding: 15px; }
-            #welcome-screen h1 { font-size: 3rem; }
+            
+            .welcome-inner h1 { font-size: 3rem !important; }
+            .pulse-btn { bottom: 30px; width: 80%; max-width: 300px; font-size: 1rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ПРИВЕТСТВЕННЫЙ ЭКРАН (Порядок элементов изменен) -->
+    <!-- ЭКРАН ЗАГРУЗКИ (Показывается только при первом заходе) -->
+    <div id="loader">
+        <div class="loader-heart">А & Д</div>
+        <p style="margin-top: 15px; letter-spacing: 2px; font-size: 0.8rem; color: #888;">Загрузка...</p>
+    </div>
+
+    <!-- ПРИВЕТСТВЕННЫЙ ЭКРАН -->
     <div id="welcome-screen">
-        <h1 style="font-size: 4.5rem; margin: 0;">
-            <span id="welcome-groom">...</span> <span class="amp">&</span> <span id="welcome-bride">...</span>
-        </h1>
-        <p style="letter-spacing: 3px; text-transform: uppercase; font-size: 0.9rem; margin-top: 20px;">Приглашение на свадьбу</p>
-        <div class="date" id="welcome-date" style="font-size: 1.5rem; margin-top: 10px; letter-spacing: 3px;">...</div>
-        
-        <!-- Кнопка закреплена внизу -->
-        <button class="pulse-btn" onclick="openInvite()">Открыть приглашение</button>
+        <div class="welcome-inner" id="welcome-inner-bg">
+            <h1 style="font-size: 4.5rem; margin: 0;">
+                <span id="welcome-groom">...</span> <span class="amp">&</span> <span id="welcome-bride">...</span>
+            </h1>
+            <p style="letter-spacing: 3px; text-transform: uppercase; font-size: 0.9rem; margin-top: 20px;">Приглашение на свадьбу</p>
+            <div class="date" id="welcome-date" style="font-size: 1.5rem; margin-top: 10px; letter-spacing: 3px;">...</div>
+            
+            <!-- Кнопка закреплена внизу -->
+            <button class="pulse-btn" onclick="openInvite()">Открыть приглашение</button>
+        </div>
     </div>
 
     <div id="secret-trigger"></div>
@@ -609,11 +657,22 @@
         let currentSlide = 0;
         let timerInterval = null;
 
-        // --- ПРИВЕТСТВЕННЫЙ ЭКРАН (Мгновенное скрытие) ---
+        // --- ФУНКЦИЯ ОТКРЫТИЯ ПРИГЛАШЕНИЯ ---
         function openInvite() {
             const welcome = document.getElementById('welcome-screen');
-            welcome.style.display = 'none'; // Резко исчезает
+            welcome.style.display = 'none'; 
             document.getElementById('guests-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- ФУНКЦИЯ СКРЫТИЯ ЗАГРУЗЧИКА И ПОКАЗА САЙТА ---
+        function revealSite() {
+            document.getElementById('loader').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('welcome-screen').style.opacity = '1';
+                document.getElementById('site-wrapper').style.opacity = '1';
+                document.body.classList.add('loaded'); // Разрешаем скролл
+            }, 500);
         }
 
         // --- АВТОРИЗАЦИЯ ---
@@ -716,6 +775,8 @@
                 await supabaseClient.from('site_content').update({ value: val }).eq('key', key);
                 siteData[key] = val;
             }
+            // Обновляем кэш
+            localStorage.setItem('wedding_content', JSON.stringify(siteData));
             alert('Раздел сохранен!');
             applyContentToUI();
         }
@@ -726,6 +787,8 @@
                 await supabaseClient.from('site_settings').update({ [key]: val }).eq('id', 1);
                 allSettings[key] = val;
             }
+            // Обновляем кэш
+            localStorage.setItem('wedding_settings', JSON.stringify(allSettings));
             alert('Опции сохранены!');
             applySettingsToUI();
         }
@@ -733,6 +796,8 @@
         async function toggleSetting(key, value) {
             await supabaseClient.from('site_settings').update({ [key]: value }).eq('id', 1);
             allSettings[key] = value;
+            // Обновляем кэш
+            localStorage.setItem('wedding_settings', JSON.stringify(allSettings));
             applySettingsToUI();
         }
 
@@ -744,6 +809,7 @@
             const combined = `${dateVal}T${timeVal}:00`;
             await supabaseClient.from('site_content').update({ value: combined }).eq('key', 'timer_date');
             siteData['timer_date'] = combined;
+            localStorage.setItem('wedding_content', JSON.stringify(siteData)); // Обновляем кэш
             alert('Время сохранено!');
             applyContentToUI();
         }
@@ -786,6 +852,7 @@
             });
             siteData['program_data'] = JSON.stringify(program);
             await supabaseClient.from('site_content').update({ value: siteData['program_data'] }).eq('key', 'program_data');
+            localStorage.setItem('wedding_content', JSON.stringify(siteData)); // Обновляем кэш
             alert('Программа сохранена!');
             applyContentToUI();
         }
@@ -803,6 +870,7 @@
             const { data: urlData } = supabaseClient.storage.from('wedding-photos').getPublicUrl(fileName);
             await supabaseClient.from('site_content').update({ value: urlData.publicUrl }).eq('key', key);
             siteData[key] = urlData.publicUrl;
+            localStorage.setItem('wedding_content', JSON.stringify(siteData)); // Обновляем кэш
             alert('Фото загружено!');
             applyContentToUI();
         }
@@ -825,6 +893,7 @@
             }
             siteData['story_photos'] = JSON.stringify(photos);
             await supabaseClient.from('site_content').update({ value: siteData['story_photos'] }).eq('key', 'story_photos');
+            localStorage.setItem('wedding_content', JSON.stringify(siteData)); // Обновляем кэш
             renderStoryPhotosAdmin();
             applyContentToUI();
             input.value = '';
@@ -844,6 +913,7 @@
             photos.splice(index, 1);
             siteData['story_photos'] = JSON.stringify(photos);
             await supabaseClient.from('site_content').update({ value: siteData['story_photos'] }).eq('key', 'story_photos');
+            localStorage.setItem('wedding_content', JSON.stringify(siteData)); // Обновляем кэш
             renderStoryPhotosAdmin();
             applyContentToUI();
         }
@@ -908,7 +978,7 @@
             if(siteData.hero_bride) document.getElementById('welcome-bride').innerText = siteData.hero_bride;
             if(siteData.hero_date) document.getElementById('welcome-date').innerText = siteData.hero_date;
             if(siteData.hero_bg) {
-                document.getElementById('welcome-screen').style.background = `linear-gradient(rgba(252, 249, 245, 0.6), rgba(252, 249, 245, 0.6)), url('${siteData.hero_bg}') center/cover`;
+                document.getElementById('welcome-inner-bg').style.background = `linear-gradient(rgba(252, 249, 245, 0.6), rgba(252, 249, 245, 0.6)), url('${siteData.hero_bg}') center/cover`;
             }
 
             if(siteData.side_bg) document.body.style.backgroundImage = `url('${siteData.side_bg}')`;
@@ -1089,15 +1159,12 @@
             const statusEl = document.getElementById('status');
             btn.disabled = true; statusEl.innerText = 'Отправка...'; statusEl.style.color = '#333';
 
-            // Собираем всех +1 гостей
             let p1Names = [];
             document.querySelectorAll('.plus-one-guest-item').forEach(div => {
                 let n = div.querySelector('.p1-name').value.trim();
                 if (n) {
                     let d = div.querySelector('.p1-drinks').value.trim() || '-';
                     let m = div.querySelector('.p1-menu').value.trim() || '-';
-                    
-                    // Проверяем на ребенка
                     const isChild = div.querySelector('.child-toggle-row input').checked;
                     const age = isChild ? div.querySelector('.p1-age').value.trim() : '';
                     
@@ -1105,7 +1172,6 @@
                     if (isChild) {
                         infoStr = `${n} [РЕБЕНОК${age ? ', ' + age + ' лет' : ''}]`;
                     }
-                    
                     p1Names.push(infoStr);
                 }
             });
@@ -1139,7 +1205,6 @@
                 document.getElementById('rsvp-form').reset();
                 document.getElementById('plus-one-form').classList.add('hidden');
                 
-                // Очищаем добавленных гостей
                 const container = document.getElementById('plus-one-guests-container');
                 while(container.children.length > 1) {
                     container.removeChild(container.lastChild);
@@ -1148,8 +1213,21 @@
             }
         });
 
-        // --- ИНИЦИАЛИЗАЦИЯ ---
+        // --- ИНИЦИАЛИЗАЦИЯ (С КЭШИРОВАНИЕМ) ---
         async function initSite() {
+            // 1. Пытаемся достать данные из памяти браузера для мгновенной загрузки
+            const cachedContent = localStorage.getItem('wedding_content');
+            const cachedSettings = localStorage.getItem('wedding_settings');
+
+            if (cachedContent && cachedSettings) {
+                siteData = JSON.parse(cachedContent);
+                allSettings = JSON.parse(cachedSettings);
+                applySettingsToUI();
+                applyContentToUI();
+                revealSite(); // Показываем сайт моментально
+            }
+
+            // 2. В фоне запрашиваем свежие данные из Supabase
             try {
                 const [settingsRes, contentRes] = await Promise.all([
                     supabaseClient.from('site_settings').select('*').single(),
@@ -1158,14 +1236,21 @@
 
                 if (settingsRes.data) { 
                     allSettings = settingsRes.data; 
+                    localStorage.setItem('wedding_settings', JSON.stringify(allSettings)); // Обновляем кэш
                     applySettingsToUI(); 
                 }
                 if (contentRes.data) { 
                     contentRes.data.forEach(i => siteData[i.key] = i.value); 
+                    localStorage.setItem('wedding_content', JSON.stringify(siteData)); // Обновляем кэш
                     applyContentToUI(); 
                 }
             } catch (err) {
                 console.error("Ошибка загрузки данных:", err);
+            } finally {
+                // Если кэша не было (первый заход), показываем сайт после загрузки
+                if (!cachedContent || !cachedSettings) {
+                    revealSite();
+                }
             }
         }
 
