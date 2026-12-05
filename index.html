@@ -2,9 +2,10 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Андрей & Диана | Свадьба</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Добавлено display=block, чтобы шрифты не мигали и не вызывали скачки текста -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=block" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         /* --- БАЗОВЫЕ СТИЛИ --- */
@@ -31,7 +32,7 @@
             background: var(--bg);
             z-index: 999999;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
-            transition: opacity 0.5s ease;
+            transition: opacity 0.4s ease;
         }
         .loader-heart {
             font-family: var(--font-t);
@@ -45,13 +46,11 @@
             100% { transform: scale(1); opacity: 0.7; }
         }
 
+        /* --- ОСНОВНОЙ КОНТЕЙНЕР САЙТА --- */
         #welcome-screen, #site-wrapper {
-            opacity: 0;
-            transition: opacity 0.8s ease;
-            visibility: hidden; /* Скрываем до полной готовности */
+            display: none; /* Изначально скрыты, чтобы избежать багов отрисовки */
         }
 
-        /* ОСНОВНОЙ КОНТЕЙНЕР САЙТА */
         #site-wrapper {
             max-width: 1000px;
             margin: 0 auto;
@@ -72,11 +71,11 @@
         
         section { padding: 30px 20px; max-width: 800px; margin: 0 auto; }
         
-        /* ПРИВЕТСТВЕННЫЙ ЭКРАН */
+        /* --- ПРИВЕТСТВЕННЫЙ ЭКРАН --- */
         #welcome-screen { 
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100dvh; /* Используем 100dvh для iOS, чтобы не прыгало при скрытии адресной строки */
             z-index: 99990; 
-            display: flex; justify-content: center; 
+            justify-content: center; 
             background: transparent; 
         }
         
@@ -91,6 +90,11 @@
             position: relative;
             box-shadow: 0 0 50px rgba(0,0,0,0.3);
         }
+        
+        /* ФИКСАЦИЯ ВЫСОТЫ, ЧТОБЫ ТЕКСТ НЕ ПРЫГАЛ ПРИ ЗАГРУЗКЕ */
+        .welcome-inner h1 { font-size: 4.5rem; margin: 0; line-height: 1.2; min-height: 5.4rem; }
+        .welcome-inner p { min-height: 1.5rem; margin: 20px 0 0 0; }
+        .welcome-inner .date { min-height: 2rem; margin-top: 10px; }
         
         .pulse-btn { 
             position: absolute;
@@ -107,7 +111,7 @@
         }
 
         /* ОБЛОЖКА (Сайт) */
-        .hero { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(rgba(252, 249, 245, 0.6), rgba(252, 249, 245, 0.6)), url('') center/cover; transition: background 0.5s; }
+        .hero { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(rgba(252, 249, 245, 0.6), rgba(252, 249, 245, 0.6)), url('') center/cover; }
         .hero h1 { font-size: 4.5rem; margin: 10px 0; }
         .hero .date { font-size: 1.5rem; margin-top: 20px; letter-spacing: 3px; }
 
@@ -137,17 +141,15 @@
         .info-box { text-align: center; background: transparent; padding: 20px; border-radius: 15px; border: 4px double var(--accent); margin: 30px auto; max-width: 600px; }
         .info-box h4 { font-family: var(--font-t); font-size: 1.6rem; color: var(--accent); margin-top: 0; margin-bottom: 10px; }
 
-        /* СЛАЙДЕР (Стрелки стали заметнее - П.2) */
+        /* СЛАЙДЕР */
         .slider-wrapper { position: relative; max-width: 800px; margin: 20px auto; overflow: hidden; border-radius: 15px; background: #fdfaf5; }
         .slider-track { display: flex; transition: transform 0.3s ease-in-out; }
         .slider-track img { width: 100%; height: 600px; object-fit: contain; flex-shrink: 0; }
         .slider-btn { 
             position: absolute; top: 50%; transform: translateY(-50%); 
-            background: var(--accent); /* Изменен цвет */
-            border: none; font-size: 24px; padding: 10px 15px; cursor: pointer; 
-            border-radius: 50%; color: white; /* Белый текст для контраста */
-            z-index: 10; box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
-            transition: 0.3s;
+            background: var(--accent); border: none; font-size: 24px; padding: 10px 15px; 
+            cursor: pointer; border-radius: 50%; color: white; z-index: 10; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: 0.3s;
         }
         .slider-btn:hover { background: #6b2a2a; transform: translateY(-50%) scale(1.1); }
         .slider-prev { left: 10px; }
@@ -203,27 +205,15 @@
         .countdown { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; font-family: var(--font-t); font-size: 2.5rem; }
         .countdown div p { font-size: 0.8rem; font-family: var(--font-p); margin: 0; text-transform: uppercase; }
 
-        /* КОНТАКТЫ (П.3 и П.4) */
+        /* КОНТАКТЫ */
         .contacts-container { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; max-width: 400px; margin-left: auto; margin-right: auto;}
         .contact-card { background: white; padding: 15px 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
         .contact-card h4 { margin: 0 0 10px 0; font-size: 1.1rem; font-family: var(--font-t); color: #555; }
         
-        /* Кнопка с телефоном */
-        .contact-card a { 
-            display: inline-flex; 
-            align-items: center; 
-            justify-content: center; 
-            gap: 10px; 
-            color: var(--accent); 
-            text-decoration: none; 
-            font-weight: bold; 
-            font-size: 1.2rem; 
-            transition: 0.3s;
-        }
+        .contact-card a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; color: var(--accent); text-decoration: none; font-weight: bold; font-size: 1.2rem; transition: 0.3s; }
         .contact-card a:hover { opacity: 0.8; }
         .contact-card a svg { width: 20px; height: 20px; fill: currentColor; }
 
-        /* Рамка для текста под телефонами */
         .contact-footer-box {
             border: 4px double var(--accent);
             border-radius: 15px;
@@ -287,7 +277,7 @@
             .menu-item { white-space: nowrap; padding: 10px; margin-bottom: 0; margin-right: 5px; }
             .admin-content { padding: 15px; }
             
-            .welcome-inner h1 { font-size: 3rem !important; }
+            .welcome-inner h1 { font-size: 3rem !important; min-height: 3.6rem; }
             .pulse-btn { bottom: 30px; width: 80%; max-width: 300px; font-size: 1rem; }
         }
     </style>
@@ -303,11 +293,11 @@
     <!-- ПРИВЕТСТВЕННЫЙ ЭКРАН -->
     <div id="welcome-screen">
         <div class="welcome-inner" id="welcome-inner-bg">
-            <h1 style="font-size: 4.5rem; margin: 0;">
+            <h1>
                 <span id="welcome-groom">...</span> <span class="amp">&</span> <span id="welcome-bride">...</span>
             </h1>
-            <p style="letter-spacing: 3px; text-transform: uppercase; font-size: 0.9rem; margin-top: 20px;">Приглашение на свадьбу</p>
-            <div class="date" id="welcome-date" style="font-size: 1.5rem; margin-top: 10px; letter-spacing: 3px;">...</div>
+            <p style="letter-spacing: 3px; text-transform: uppercase; font-size: 0.9rem;">Приглашение на свадьбу</p>
+            <div class="date" id="welcome-date" style="font-size: 1.5rem; letter-spacing: 3px;">...</div>
             
             <button class="pulse-btn" onclick="openInvite()">Открыть приглашение</button>
         </div>
@@ -515,7 +505,6 @@
             <div class="contacts-container">
                 <div class="contact-card">
                     <h4 id="contact-groom-name">Жених</h4>
-                    <!-- Иконка телефона добавляется через JS -->
                     <a href="#" id="contact-groom-phone"></a>
                 </div>
                 <div class="contact-card">
@@ -523,7 +512,6 @@
                     <a href="#" id="contact-bride-phone"></a>
                 </div>
             </div>
-            <!-- Поле с текстом под телефонами (П.3) -->
             <div class="contact-footer-box" id="contact-footer-text"></div>
         </section>
 
@@ -737,17 +725,17 @@
 
         // --- ФУНКЦИЯ СКРЫТИЯ ЗАГРУЗЧИКА И ПОКАЗА САЙТА ---
         function revealSite() {
-            document.getElementById('loader').style.opacity = '0';
+            // Сначала показываем сайт под загрузчиком
+            document.getElementById('welcome-screen').style.display = 'flex';
+            document.getElementById('site-wrapper').style.display = 'block';
+            document.body.classList.add('loaded');
+            
+            // Затем плавно убираем загрузчик
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
             setTimeout(() => {
-                document.getElementById('loader').style.display = 'none';
-                const welcome = document.getElementById('welcome-screen');
-                const wrapper = document.getElementById('site-wrapper');
-                welcome.style.visibility = 'visible';
-                welcome.style.opacity = '1';
-                wrapper.style.visibility = 'visible';
-                wrapper.style.opacity = '1';
-                document.body.classList.add('loaded');
-            }, 500);
+                loader.style.display = 'none';
+            }, 400);
         }
 
         // --- АВТОРИЗАЦИЯ ---
@@ -1162,7 +1150,6 @@
                 }
             }
 
-            // --- КОНТАКТЫ (П.3, П.4) ---
             if(siteData.contact_groom_name) document.getElementById('contact-groom-name').innerText = siteData.contact_groom_name;
             if(siteData.contact_groom_phone) {
                 let el = document.getElementById('contact-groom-phone');
@@ -1175,11 +1162,8 @@
                 el.innerHTML = `${phoneIcon} <span>${siteData.contact_bride_phone}</span>`;
                 el.href = 'tel:' + siteData.contact_bride_phone.replace(/[^0-9+]/g, '');
             }
-            // Текст под телефонами
             if(siteData.contact_footer_text) {
                 document.getElementById('contact-footer-text').innerText = siteData.contact_footer_text;
-            } else {
-                document.getElementById('contact-footer-text').innerText = ''; // Скрываем если пусто
             }
 
             if(siteData.timer_bg) document.getElementById('timer-bg').style.backgroundImage = `url('${siteData.timer_bg}')`;
@@ -1364,7 +1348,7 @@
             }
         });
 
-        // --- ИНИЦИАЛИЗАЦИЯ (П.1 - Ждем полной загрузки без сдвигов) ---
+        // --- ИНИЦИАЛИЗАЦИЯ ---
         async function initSite() {
             document.getElementById('loader').style.display = 'flex';
             document.getElementById('loader').style.opacity = '1';
@@ -1386,28 +1370,28 @@
                     applyContentToUI(); 
                 }
 
-                // Ждем загрузки шрифтов, чтобы текст не "прыгал"
+                // Ждем полной загрузки шрифтов
                 if (document.fonts) {
                     await document.fonts.ready;
                 }
                 
-                // Ждем загрузки главной картинки, чтобы не было белого фона
+                // Ждем загрузки главной картинки
                 if(siteData.hero_bg) {
                     await new Promise((resolve) => {
                         const img = new Image();
                         img.onload = resolve;
-                        img.onerror = resolve; // Не блокируем навсегда, если картинка битая
+                        img.onerror = resolve;
                         img.src = siteData.hero_bg;
                     });
                 }
 
+                // Небольшая задержка для 100% отрисовки макета браузером
+                await new Promise(r => setTimeout(r, 150));
+
             } catch (err) {
                 console.error("Ошибка загрузки данных:", err);
             } finally {
-                // Небольшая задержка для плавности
-                setTimeout(() => {
-                    revealSite();
-                }, 500); 
+                revealSite();
             }
         }
 
