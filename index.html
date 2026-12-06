@@ -173,14 +173,14 @@
         .input-text { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: var(--font-p); font-size: 1rem; outline: none; transition: border 0.3s; }
         .input-text:focus { border-color: var(--accent); }
 
-        /* Таблетки (для Напитков, Меню и Времени приезда) */
+        /* Таблетки (для Напитков и Меню) */
         .pill-group { display: flex; flex-wrap: wrap; gap: 10px; }
         .pill { position: relative; cursor: pointer; }
         .pill input { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
         .pill span { display: inline-block; padding: 10px 20px; border: 1px solid #ddd; border-radius: 30px; color: #777; transition: 0.3s; font-size: 0.9rem; }
         .pill input:checked + span { background: var(--accent); color: white; border-color: var(--accent); }
 
-        /* Кнопки Да/Нет */
+        /* Кнопки Да/Нет и Квадратные кнопки приезда */
         .radio-group { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
         .radio-group label { cursor: pointer; width: 100%; }
         .radio-group input { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
@@ -459,7 +459,8 @@
                             </div>
                         </div>
                         <div class="form-group" id="block-accommodation">
-                            <label>Нужно ли помочь с размещением?</label>
+                            <!-- П.1 Измененный текст с подсказкой -->
+                            <label>Нужно ли помочь с размещением? <span style="color: #888; font-weight: 400; font-size: 0.9em;">(Для иногородних)</span></label>
                             <div class="radio-group">
                                 <label><input type="radio" name="accommodation" value="Да"><span>Да</span></label>
                                 <label><input type="radio" name="accommodation" value="Нет"><span>Нет</span></label>
@@ -480,14 +481,14 @@
                             <input type="text" id="music" class="input-text" placeholder="Пропишите до 5 песен, не обязательно">
                         </div>
                         
-                        <!-- НОВОЕ ПОЛЕ: Когда планируете приехать -->
+                        <!-- П.2 Квадратные кнопки приезда -->
                         <div class="form-group" id="block-arrival">
                             <label>Когда планируете приехать?</label>
-                            <div class="pill-group">
-                                <label class="pill"><input type="radio" name="arrival" value="К выкупу"><span>К выкупу</span></label>
-                                <label class="pill"><input type="radio" name="arrival" value="К церемонии"><span>К церемонии</span></label>
-                                <label class="pill"><input type="radio" name="arrival" value="К фотосессии"><span>К фотосессии</span></label>
-                                <label class="pill"><input type="radio" name="arrival" value="К банкету"><span>К банкету</span></label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="arrival" value="К выкупу"><span>К выкупу</span></label>
+                                <label><input type="radio" name="arrival" value="К церемонии"><span>К церемонии</span></label>
+                                <label><input type="radio" name="arrival" value="К фотосессии"><span>К фотосессии</span></label>
+                                <label><input type="radio" name="arrival" value="К банкету"><span>К банкету</span></label>
                             </div>
                         </div>
 
@@ -732,12 +733,10 @@
 
         // --- ФУНКЦИЯ СКРЫТИЯ ЗАГРУЗЧИКА И ПОКАЗА САЙТА ---
         function revealSite() {
-            // Сначала показываем сайт под загрузчиком
             document.getElementById('welcome-screen').style.display = 'flex';
             document.getElementById('site-wrapper').style.display = 'block';
             document.body.classList.add('loaded');
             
-            // Затем плавно убираем загрузчик
             const loader = document.getElementById('loader');
             loader.style.opacity = '0';
             setTimeout(() => {
@@ -1331,7 +1330,7 @@
                 accommodation: document.querySelector('input[name="accommodation"]:checked')?.value || '',
                 day2: document.querySelector('input[name="day2"]:checked')?.value || '',
                 music: document.getElementById('music').value,
-                arrival: document.querySelector('input[name="arrival"]:checked')?.value || '', // Сбор данных из радиокнопок
+                arrival: document.querySelector('input[name="arrival"]:checked')?.value || '', 
                 comment: document.getElementById('comment').value
             };
 
