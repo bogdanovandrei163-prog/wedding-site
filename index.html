@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Андрей & Диана | Свадьба</title>
-    <!-- Добавлено display=block, чтобы шрифты не мигали и не вызывали скачки текста -->
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=block" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
@@ -48,7 +47,7 @@
 
         /* --- ОСНОВНОЙ КОНТЕЙНЕР САЙТА --- */
         #welcome-screen, #site-wrapper {
-            display: none; /* Изначально скрыты, чтобы избежать багов отрисовки */
+            display: none; /* Изначально скрыты */
         }
 
         #site-wrapper {
@@ -73,7 +72,7 @@
         
         /* --- ПРИВЕТСТВЕННЫЙ ЭКРАН --- */
         #welcome-screen { 
-            position: fixed; top: 0; left: 0; width: 100%; height: 100dvh; /* Используем 100dvh для iOS, чтобы не прыгало при скрытии адресной строки */
+            position: fixed; top: 0; left: 0; width: 100%; height: 100dvh;
             z-index: 99990; 
             justify-content: center; 
             background: transparent; 
@@ -91,7 +90,7 @@
             box-shadow: 0 0 50px rgba(0,0,0,0.3);
         }
         
-        /* ФИКСАЦИЯ ВЫСОТЫ, ЧТОБЫ ТЕКСТ НЕ ПРЫГАЛ ПРИ ЗАГРУЗКЕ */
+        /* ФИКСАЦИЯ ВЫСОТЫ */
         .welcome-inner h1 { font-size: 4.5rem; margin: 0; line-height: 1.2; min-height: 5.4rem; }
         .welcome-inner p { min-height: 1.5rem; margin: 20px 0 0 0; }
         .welcome-inner .date { min-height: 2rem; margin-top: 10px; }
@@ -174,7 +173,7 @@
         .input-text { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: var(--font-p); font-size: 1rem; outline: none; transition: border 0.3s; }
         .input-text:focus { border-color: var(--accent); }
 
-        /* Таблетки */
+        /* Таблетки (для Напитков, Меню и Времени приезда) */
         .pill-group { display: flex; flex-wrap: wrap; gap: 10px; }
         .pill { position: relative; cursor: pointer; }
         .pill input { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
@@ -480,10 +479,18 @@
                             <label>Какие песни добавить в плейлист?</label>
                             <input type="text" id="music" class="input-text" placeholder="Пропишите до 5 песен, не обязательно">
                         </div>
+                        
+                        <!-- НОВОЕ ПОЛЕ: Когда планируете приехать -->
                         <div class="form-group" id="block-arrival">
                             <label>Когда планируете приехать?</label>
-                            <input type="text" id="arrival" class="input-text" placeholder="К церемонии, к банкету...">
+                            <div class="pill-group">
+                                <label class="pill"><input type="radio" name="arrival" value="К выкупу"><span>К выкупу</span></label>
+                                <label class="pill"><input type="radio" name="arrival" value="К церемонии"><span>К церемонии</span></label>
+                                <label class="pill"><input type="radio" name="arrival" value="К фотосессии"><span>К фотосессии</span></label>
+                                <label class="pill"><input type="radio" name="arrival" value="К банкету"><span>К банкету</span></label>
+                            </div>
                         </div>
+
                         <div class="form-group" id="block-comment" style="margin-bottom:0;">
                             <label>Что ещё нам важно знать?</label>
                             <textarea id="comment" class="input-text" rows="3" placeholder="Пожелания, уточнения..."></textarea>
@@ -1324,7 +1331,7 @@
                 accommodation: document.querySelector('input[name="accommodation"]:checked')?.value || '',
                 day2: document.querySelector('input[name="day2"]:checked')?.value || '',
                 music: document.getElementById('music').value,
-                arrival: document.getElementById('arrival').value,
+                arrival: document.querySelector('input[name="arrival"]:checked')?.value || '', // Сбор данных из радиокнопок
                 comment: document.getElementById('comment').value
             };
 
@@ -1370,12 +1377,10 @@
                     applyContentToUI(); 
                 }
 
-                // Ждем полной загрузки шрифтов
                 if (document.fonts) {
                     await document.fonts.ready;
                 }
                 
-                // Ждем загрузки главной картинки
                 if(siteData.hero_bg) {
                     await new Promise((resolve) => {
                         const img = new Image();
@@ -1385,7 +1390,6 @@
                     });
                 }
 
-                // Небольшая задержка для 100% отрисовки макета браузером
                 await new Promise(r => setTimeout(r, 150));
 
             } catch (err) {
